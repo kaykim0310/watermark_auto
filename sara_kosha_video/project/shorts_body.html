@@ -1,0 +1,206 @@
+<style>
+/* ===== Shorts 1080x1920 overrides (safe area: avoid right 150px & bottom 380px for YouTube UI) ===== */
+html,body{width:1080px;height:1920px}
+#stage{width:1080px;height:1920px}
+.cx{left:0;width:1080px;text-align:center}
+#topbar{position:absolute;left:48px;top:64px;z-index:60;height:78px;padding:0 26px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(15,30,61,.18);display:flex;align-items:center;opacity:0;visibility:hidden}
+#topbar img{height:52px}
+#caps{position:absolute;left:90px;width:860px;top:1318px;height:260px;z-index:70}
+.cap{position:absolute;left:0;right:0;top:0;text-align:center;opacity:0;visibility:hidden}
+.cap span{display:inline-block;background:rgba(8,18,40,.80);color:#fff;font-size:52px;font-weight:800;line-height:1.34;padding:16px 30px;border-radius:22px;letter-spacing:-0.02em;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cap em{font-style:normal;color:#8CF07A}
+/* V1 hook */
+#v1{background:#061028}
+#v1 .bgimg{background-position:38% center}
+.v1chip{top:250px;display:flex;justify-content:center;gap:12px}
+.v1chip span{font-size:32px;font-weight:800;padding:12px 22px;border-radius:14px}
+.v1chip .a{background:#FFB020;color:#1B1300}.v1chip .b{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.35)}
+#v1t1{top:345px;font-size:78px;font-weight:800;color:#fff;letter-spacing:-0.03em}
+#v1t2{top:440px;font-size:124px;font-weight:900;color:#fff;letter-spacing:-0.045em;line-height:1.05}
+#v1ring{left:230px;top:600px;width:620px;height:620px}
+#v1ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#v1ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#v1ring .l1{font-size:44px;font-weight:800;color:rgba(255,255,255,.85)}
+#v1ring .num{font-size:230px;font-weight:900;line-height:1;letter-spacing:-0.05em}
+#v1ring .num small{font-size:120px;font-weight:900}
+#v1ring .l2{font-size:44px;font-weight:800;color:#7CF0A0;margin-top:4px}
+#v1tag{top:1236px}
+#v1tag span{display:inline-block;font-size:32px;font-weight:800;color:#fff;padding:12px 26px;border-radius:999px;background:rgba(18,168,157,.28);border:2px solid rgba(95,224,212,.6)}
+/* V2 brand */
+#v2,#v6{background:#fff}
+#v2 .byline,#v6 .byline{display:flex;align-items:center;justify-content:center;gap:18px;font-size:32px;font-weight:700;color:var(--muted)}
+#v2 .byline img{height:58px}
+/* V3 TBM */
+.vhead{top:236px}
+.vhead .kicker{justify-content:center;font-size:30px}
+.vhead .h1{font-size:82px;margin-top:14px;line-height:1.16}
+#v3haz{left:80px;top:850px;width:860px}
+#v3haz .ht{font-size:30px;font-weight:800;color:var(--ink);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;background:#fff;padding:10px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(15,30,61,.12);opacity:0}
+#v3haz .ht .ic{width:30px;height:30px;color:var(--teal)}
+#v3haz .hz{height:96px;margin-bottom:14px;box-shadow:0 18px 40px rgba(15,30,61,.22)}
+#v3haz .hz .tx{font-size:34px}
+#v3haz .hz .tg{font-size:24px}
+/* V4 manage */
+#v4dash{left:80px;top:505px;width:860px;padding:38px 42px;opacity:0}
+#v4dash h4{font-size:36px;font-weight:800}
+#v4dash .kpis{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+#v4dash .kpi{height:136px}
+#v4dash .kpi .k{font-size:24px}
+#v4dash .kpi .v{font-size:54px}
+#v4dash .tbl{margin-top:24px}
+#v4dash .tr{height:92px;font-size:30px}
+#v4dash .tr .c1{width:70px}#v4dash .tr .c4{width:190px}#v4dash .tr .c5{width:70px;text-align:center}
+#v4dash .cb{width:36px;height:36px}
+#v4dash .cb .ic{width:26px;height:26px}
+#v4dash .stc{font-size:22px}
+#v4dash .star{width:38px;height:38px}
+#v4ai{left:80px;top:505px;width:860px;height:800px;padding:40px 44px}
+#v4ai .hd{font-size:34px}
+#v4ai .hz2{font-size:40px}
+#v4ai .meta{font-size:24px}
+#v4ai .grid{grid-template-columns:repeat(5,46px);grid-template-rows:repeat(5,46px)}
+#v4ai .score .lbl{font-size:26px}#v4ai .score .f{font-size:36px}#v4ai .score .big{font-size:80px}#v4ai .lv{font-size:28px}
+#v4ai .sec{font-size:26px}
+#v4ai .ms{font-size:30px}#v4ai .ms .ic{width:34px;height:34px}
+#v4ai .trk .r{font-size:24px}
+#v4ai .trk .done{font-size:28px}
+/* V5 CTA */
+#v5{background:linear-gradient(160deg,#EAF7F4 0%,#EEF3FC 60%,#F1F8EC 100%)}
+#v5tl{left:110px;top:250px;width:860px}
+#v5tl .kicker{font-size:30px}
+#v5tl .track{position:relative;margin-top:50px;height:18px;border-radius:9px;background:#D7E0EC}
+#v5tl .f{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:var(--brand2)}
+#v5tl .d{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;border:7px solid var(--teal)}
+#v5tl .d2{left:100%;border-color:var(--green);opacity:0}
+#v5tl .tx{position:absolute;top:46px;font-size:36px;font-weight:800;white-space:nowrap}
+#v5big{left:110px;top:470px;font-size:86px;font-weight:900;letter-spacing:-0.04em;line-height:1.2}
+#v5ct{left:110px;top:900px;width:860px;padding:34px 42px;display:flex;flex-direction:column;gap:18px;opacity:0}
+#v5ct img{height:70px;align-self:flex-start}
+#v5ct .row{display:flex;align-items:center;gap:16px;font-size:40px;font-weight:800;color:var(--ink)}
+#v5ct .row .ic{width:40px;height:40px;color:var(--teal)}
+#v5ct .row small{font-size:30px;color:var(--muted)}
+/* V6 end */
+#vrisk{top:560px;font-size:270px;font-weight:900;color:var(--red);letter-spacing:-0.04em;line-height:1}
+</style>
+
+<div id="stage">
+
+<section class="scene" id="v1">
+  <div class="bgimg" style="background-image:url(assets/bg_site.jpg)"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(5,14,36,.88) 0%,rgba(5,14,36,.76) 45%,rgba(5,14,36,.94) 100%)"></div>
+  <div id="dust"></div>
+  <div class="abs cx v1chip" id="v1chip"><span class="a">2027 신설</span><span class="b">안전보건공단 상생협력사업</span></div>
+  <div class="abs cx" id="v1t1">중소기업 위험성평가</div>
+  <div class="abs cx" id="v1t2">AI 도입 비용</div>
+  <div class="abs" id="v1ring">
+    <svg viewBox="0 0 620 620"><defs><linearGradient id="vrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12A89D"/><stop offset="1" stop-color="#7CF0A0"/></linearGradient></defs>
+      <circle cx="310" cy="310" r="276" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="32"/>
+      <circle id="v1arc" cx="310" cy="310" r="276" fill="none" stroke="url(#vrg)" stroke-width="32" stroke-linecap="round" stroke-dasharray="1734.2" stroke-dashoffset="1734.2"/></svg>
+    <div class="center"><div class="l1">최대</div><div class="num"><span id="v1num">0</span><small>%</small></div><div class="l2">정부 지원</div></div>
+  </div>
+  <div class="abs cx" id="v1tag"><span>업종·협력형태 무관 · 컨소시엄당 최대 1억 원</span></div>
+</section>
+
+<section class="scene" id="v2">
+  <div class="blob" style="left:140px;top:420px;width:800px;height:800px;background:radial-gradient(circle,rgba(18,168,157,.10),rgba(18,168,157,0) 65%)"></div>
+  <div class="logo" id="v2logo" style="left:82px;top:420px;transform:scale(.8);transform-origin:0 0">
+    <img class="lw" src="assets/logo_word.png"><img class="ll" src="assets/logo_leaf.png"><img class="lf" src="assets/logo_wifi.png"></div>
+  <div class="abs tagEn cx" id="v2en" style="top:748px;font-size:34px">Safety<i>·</i><span class="ai">AI</span><i>·</i>Risk-reduction<i>·</i>Assistant</div>
+  <div class="abs slogan" id="v2slo" style="left:50%;top:826px;transform:translateX(-50%);font-size:88px;gap:24px"><span class="ln" style="width:80px"></span><span><span class="a">위험이 </span><span class="b">사라지다</span></span><span class="ln" style="width:80px"></span></div>
+  <div class="abs" id="v2co" style="left:50%;top:984px;transform:translateX(-50%)"><div class="coord" style="height:104px;font-size:48px"><svg class="bot" viewBox="0 0 72 72"><circle cx="36" cy="38" r="22" fill="#fff"/><circle cx="28" cy="38" r="4.5" fill="#1D5FD0"/><circle cx="44" cy="38" r="4.5" fill="#1D5FD0"/><path d="M12 38a24 24 0 0 1 48 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="7" y="33" width="9" height="16" rx="4.5" fill="#fff"/><rect x="56" y="33" width="9" height="16" rx="4.5" fill="#fff"/><path d="M60 49c0 8-6 12-14 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="61" r="4" fill="#fff"/></svg>AI 안전 코디네이터</div></div>
+  <div class="abs cx byline" id="v2by" style="top:1150px"><span>주식회사 힐스가 만든</span><img src="assets/healse_h.png" alt="THE HEALSE"></div>
+</section>
+
+<section class="scene light" id="v3">
+  <div class="blob" style="left:300px;top:-200px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(18,168,157,.12),rgba(18,168,157,0) 65%)"></div>
+  <div class="abs cx vhead" id="v3head"><div class="kicker">STEP 1 · 오늘의 TBM</div><div class="h1">말로 하면,<br><span class="grad">기록은 자동으로</span></div></div>
+  <div class="abs" style="left:355px;top:500px;transform:scale(.86);transform-origin:0 0">
+    <div class="phone" id="vphone" style="position:relative;left:0;top:0">
+      <div class="scr">
+        <div class="notch"></div>
+        <div class="sb"><span>7:52</span><span>●●● 5G</span></div>
+        <div class="appbar"><img src="assets/logo_full.png"></div>
+        <div class="st" id="vstA">
+          <div class="pcard"><div class="t"><i class="ic" data-i="hard-hat"></i>오늘의 TBM</div><div class="s">작업 전 안전회의를 시작해요.<br>말로 하면 기록은 자동으로 됩니다.</div>
+            <div class="tbmbtn" id="vtbmbtn"><i class="ic" data-i="mic"></i>TBM 시작하기<div class="ripple" id="vrip"></div></div></div>
+          <div class="pcard"><div class="t"><i class="ic" data-i="layout-dashboard"></i>안전관리 업무</div><div class="s">TBM 결과를 확인하고, 위험성평가와<br>개선활동을 관리해요.</div></div>
+          <div class="hint">근로자는 'TBM 시작하기' 하나만 기억하세요</div>
+        </div>
+        <div class="st" id="vstB" style="opacity:0;visibility:hidden">
+          <div class="rec"><div class="l"><span class="dot"></span>TBM 기록 중</div><div class="tm" id="vtmr">00:00</div></div>
+          <div class="wave" id="vwave"></div>
+          <div class="bub" id="vbb1"><div class="who">반장</div><div class="tx">오늘 3층 외부 비계에서 <mark>자재 인양</mark> 작업 있습니다.</div></div>
+          <div class="bub" id="vbb2"><div class="who">작업자</div><div class="tx">어제 비가 와서 <mark>발판이 미끄럽</mark>습니다.</div></div>
+          <div class="bub" id="vbb3"><div class="who">반장</div><div class="tx"><mark>안전대</mark> 꼭 걸고, 인양 구간 아래는 출입 통제합시다.</div></div>
+        </div>
+      </div>
+      <div class="finger" id="vfinger" style="left:172px;top:282px"></div>
+    </div>
+  </div>
+  <div class="abs" id="v3haz">
+    <div class="ht" id="v3ht"><i class="ic" data-i="sparkles"></i>AI가 찾은 위험요인 · 자동 수집</div>
+    <div class="hz"><i class="ic" data-i="triangle-alert"></i><div class="tx">비계 발판 미끄러짐</div><div class="tg">떨어짐·넘어짐</div><i class="ic ok" data-i="circle-check"></i></div>
+    <div class="hz"><i class="ic" data-i="triangle-alert"></i><div class="tx">자재 인양 중 낙하물</div><div class="tg">맞음(낙하·비래)</div><i class="ic ok" data-i="circle-check"></i></div>
+    <div class="hz"><i class="ic" data-i="triangle-alert"></i><div class="tx">안전대 체결 여부 확인</div><div class="tg">떨어짐</div><i class="ic ok" data-i="circle-check"></i></div>
+  </div>
+</section>
+
+<section class="scene light" id="v4">
+  <div class="abs cx vhead" id="v4head"><div class="kicker">STEP 2~3 · 관리자 & AI 위험성평가</div><div class="h1">중요한 위험 선별부터<br><span class="grad">개선활동까지 한 번에</span></div></div>
+  <div class="abs card" id="v4dash">
+    <h4>관리자 확인 현황</h4>
+    <div class="kpis">
+      <div class="kpi"><div class="k">오늘 TBM</div><div class="v"><span id="vk1">0</span><small>건</small></div></div>
+      <div class="kpi"><div class="k">수집된 위험요인</div><div class="v"><span id="vk2">0</span><small>건</small></div></div>
+      <div class="kpi"><div class="k">관리자 확인</div><div class="v"><span id="vk3">0</span><small>/ 27</small></div><div class="bar"><b id="vkb3"></b></div></div>
+      <div class="kpi"><div class="k">개선 진행</div><div class="v"><span id="vk4">0</span><small>건</small></div></div>
+    </div>
+    <div class="tbl">
+      <div class="tr" id="vtr1"><div class="trhl"></div><div class="c1"><div class="cb"><i class="ic" data-i="check"></i></div></div><div class="c2">비계 발판 미끄러짐</div><div class="c4"><span class="stc">확인 대기</span></div><div class="c5"><i class="ic star" data-i="star"></i></div></div>
+      <div class="tr" id="vtr2" style="border-bottom:none"><div class="trhl"></div><div class="c1"><div class="cb"><i class="ic" data-i="check"></i></div></div><div class="c2">자재 인양 중 낙하물</div><div class="c4"><span class="stc">확인 대기</span></div><div class="c5"><i class="ic star" data-i="star"></i></div></div>
+    </div>
+  </div>
+  <div class="aip" id="v4ai">
+    <div class="hd"><i class="ic" data-i="sparkles"></i>AI 위험성평가 분석</div>
+    <div class="hz2">비계 발판 미끄러짐에 의한 떨어짐</div>
+    <div class="meta">3층 외부 비계 · 자재 인양 작업 · TBM 기록 기반</div>
+    <div class="mx"><div class="grid" id="vgrid"></div>
+      <div class="score" id="vscore"><div class="lbl">가능성 × 중대성</div><div class="f">3 × 4</div><div class="v"><span class="big">12</span><span class="lv">높음</span></div></div></div>
+    <div class="sec">AI 제안 개선대책</div>
+    <div class="ms"><i class="ic" data-i="circle-check"></i>우천 후 작업 전 발판 점검 및 미끄럼 방지 조치</div>
+    <div class="ms"><i class="ic" data-i="circle-check"></i>안전대 부착설비 확인 및 체결 상태 점검</div>
+    <div class="trk" id="vtrk"><div class="r"><span>개선활동 · 담당 <b>현장 반장</b></span><span>기한 <b>D-2</b></span></div><div class="pb"><b id="vpbb"></b></div>
+      <div class="done" id="vdone"><i class="ic" data-i="circle-check"></i>개선 완료 · 재평가 위험성 4 · 낮음</div></div>
+  </div>
+</section>
+
+<section class="scene" id="v5">
+  <div class="abs" id="v5tl"><div class="kicker">지원기간</div>
+    <div class="track"><div class="f" id="v5f"></div><div class="d" style="left:0"></div><div class="d d2" id="v5d2"></div>
+      <div class="tx" style="left:-22px">지원결정일</div><div class="tx" id="v5t2" style="right:-30px;opacity:0;color:var(--green)">10월 말까지</div></div></div>
+  <div class="abs" id="v5big"><div id="v5a">2027 상생협력사업,</div><div id="v5b">지금 힐스의 <span class="grad">SARA AI</span>와<br>함께 준비하세요.</div></div>
+  <div class="abs card" id="v5ct">
+    <img src="assets/healse_h.png" alt="THE HEALSE">
+    <div class="row"><i class="ic" data-i="phone"></i><span><small>T.</small> 055-252-8820</span></div>
+    <div class="row"><i class="ic" data-i="globe"></i><span>www.ihealse.com</span></div>
+    <div class="row"><i class="ic" data-i="mail"></i><span>ihealse@ihealse.com</span></div>
+  </div>
+</section>
+
+<section class="scene" id="v6">
+  <div class="blob" style="left:140px;top:420px;width:800px;height:800px;background:radial-gradient(circle,rgba(61,181,74,.10),rgba(61,181,74,0) 65%)"></div>
+  <div class="abs cx" id="vrisk">위험</div>
+  <div id="vpts"></div>
+  <div class="logo" id="v6logo" style="left:82px;top:470px;transform:scale(.8);transform-origin:0 0"><img src="assets/logo_full.png"></div>
+  <div class="abs slogan" id="v6slo" style="left:50%;top:800px;transform:translateX(-50%);font-size:88px;gap:24px"><span class="ln" style="width:80px"></span><span><span class="a">위험이 </span><span class="b">사라지다</span></span><span class="ln" style="width:80px"></span></div>
+  <div class="abs cx byline" id="v6by" style="top:960px"><span>주식회사 힐스 · www.ihealse.com</span></div>
+</section>
+
+<div id="topbar"><img src="assets/logo_full.png"></div>
+<div id="caps"></div>
+<div id="wipe"></div>
+<div id="fadeblack" style="opacity:0;visibility:hidden"></div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="shorts_timing.js"></script>
+<script src="shorts.js"></script>

@@ -1,0 +1,10 @@
+node_modules/
+shots*/
+seg/
+qa/
+up/
+*.wav
+video_noaudio.mp4
+test.mp4
+final.mp4
+thumbnail.png
