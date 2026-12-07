@@ -1,4 +1,4 @@
-/* SARA AI × 2027 상생협력사업 — deterministic motion timeline.
+/* SARA AI (주식회사 힐스) brand promo — deterministic motion timeline.
    window.seek(t) renders the exact frame for time t (seconds). */
 (function () {
   const T = window.TIMING, SC = T.scenes, TOTAL = T.total, M = T.map;
@@ -17,11 +17,6 @@
   const prog = (t, t0, d, e = eOut) => e(clamp((t - t0) / d));
 
   /* ---------------- dynamic DOM ---------------- */
-  // dust (S1)
-  const dust = $('#dust'); const dusts = [];
-  for (let i = 0; i < 46; i++) { const d = document.createElement('div'); d.className = 'dust';
-    const sz = 2 + rnd() * 4; d.style.width = d.style.height = sz + 'px';
-    dusts.push({ el: d, x: rnd() * 1920, y: rnd() * 1080, v: 8 + rnd() * 26, a: .12 + rnd() * .35, ph: rnd() * 6.28 }); dust.appendChild(d); }
   // particles (S6)
   const pts = $('#pts'); const parts = [];
   const pcol = ['#E5484D', '#FF6A3D', '#F0883E', '#FFB020', '#E5484D'];
@@ -53,6 +48,14 @@
     if (n.lp === 'left') { lab.style.right = '164px'; lab.style.top = '69px'; lab.style.transform = 'translateY(-50%)'; }
     el.appendChild(lab); lnodes.appendChild(el); n.el = el; n.gl = el.querySelector('.gl'); n.ic = el.querySelector('.ic'); });
 
+  // month calendar (S11): the 1st falls on a Monday; weekdays get filled
+  const cgrid = $('#cgrid'); const CALF = []; let CAL_T0 = 1e9;
+  for (let c = 0; c < 35; c++) { const day = c; const i = document.createElement('i');
+    if (day < 1 || day > 31) { i.className = 'e'; cgrid.appendChild(i); continue; }
+    const dow = c % 7; i.textContent = day;
+    if (dow === 0 || dow === 6) i.className = 'we';
+    else { const f = document.createElement('span'); f.className = 'f'; f.innerHTML = '<i class="ic" data-i="check"></i>'; i.appendChild(f); CALF.push(f); }
+    cgrid.appendChild(i); }
   // HealSE network background (S18)
   const netSvg = $('#net'); const NN = []; const NL = [];
   for (let i = 0; i < 46; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', (1.6 + rnd() * 2.6).toFixed(1)); c.setAttribute('fill', '#5FD0EA');
@@ -68,7 +71,7 @@
   const pop = (sel, t, o = {}) => tl.fromTo(sel, { autoAlpha: 0, scale: o.s ?? .6 }, { autoAlpha: 1, scale: 1, duration: o.d ?? .55, ease: 'back.out(1.8)', stagger: o.st ?? 0 }, t);
 
   // --- scene switching (in narration order)
-  const MODE = { s17: 'fade', s2: 'fade', s7: 'wipe', s8: 'fade', s9: 'wipe', s1: 'fade', s15: 'wipe', s10: 'fade', s11: 'fade', s12: 'wipe', s13: 'fade', s16: 'fade', s18: 'fade' };
+  const MODE = { s17: 'fade', s2: 'fade', s7: 'wipe', s8: 'fade', s9: 'wipe', s10: 'fade', s11: 'fade', s12: 'wipe', s13: 'fade', s16: 'fade', s18: 'fade' };
   tl.set('#' + SC[0].id, { autoAlpha: 1 }, 0);
   tl.set('#fadeblack', { autoAlpha: 0 }, 0);
   for (let k = 1; k < SC.length; k++) {
@@ -189,68 +192,51 @@
     tl.fromTo('#gdot', { opacity: 0 }, { opacity: 1, duration: .4 }, b + 2.4);
     tl.fromTo('#ctr9', { autoAlpha: 0, scale: .85 }, { autoAlpha: 1, scale: 1, duration: .8, ease: 'back.out(1.5)' }, b + 6.95); fx(b + 6.95, 'chime', .8);
   }
-  /* S10 — REQUIREMENTS */
+  /* S10 — 위험성평가의 핵심, SARA AI 하나로 */
   { const b = n0(10);
-    inUp('#s10 .kicker', b - .2, { y: 20 }); inUp('#s10 .h1', b, { y: 30 });
+    inUp('#s10 .kicker', st(10) + .15, { y: 20 }); inUp('#s10 .h1', st(10) + .3, { y: 30 });
+    inUp('#colL', b + 1.9, { y: 12, d: .5 });
     inUp('.req .L', b + 2.2, { x: -40, y: 0, st: .18, d: .6 }); fx(b + 2.2, 'swoosh', .4);
-    const tk = [5.5, 10.25, 14.45, 19.25];
+    inUp('#colR', b + 5.4, { y: 12, d: .5 });
+    const tk = [5.7, 10.6, 14.1, 17.95];
     ['#rq1', '#rq2', '#rq3', '#rq4'].forEach((id, k) => { const t = b + tk[k];
       tl.fromTo(id + ' .A', { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: .4 }, t);
       tl.fromTo(id + ' .R', { autoAlpha: 0, x: 50 }, { autoAlpha: 1, x: 0, duration: .7 }, t + .15);
       tl.fromTo(id + ' .ck', { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.2)' }, t + .55); fx(t + .55, 'ding', .65);
       tl.to(id + ' .L', { backgroundColor: '#DFF3EA', duration: .4 }, t + .5);
     });
-    tl.to('.req .ck', { scale: 1.18, duration: .2, yoyo: true, repeat: 1, stagger: .12 }, b + 24.0);
+    tl.to('.req .ck', { scale: 1.18, duration: .2, yoyo: true, repeat: 1, stagger: .12 }, b + 20.4);
   }
-  /* S11 — EVIDENCE */
+  /* S11 — 모든 기록이 한곳에 */
   { const b = n0(11);
     inUp('#s11 .kicker', st(11) + .3, { y: 20 }); inUp('#s11 .h1', st(11) + .45, { y: 30 });
-    inUp('#ev1', b + .1, { y: 50 }); inUp('#ev2', b + .3, { y: 50 }); inUp('#ev3', b + .5, { y: 50 }); fx(b + .1, 'swoosh', .4);
-    const hs = [30, 44, 52, 66, 80, 96, 116];
-    $$('#mch b').forEach((el, k) => tl.fromTo(el, { height: 0 }, { height: hs[k], duration: .5, ease: 'power2.out' }, b + 1.1 + k * .09));
-    pop('#ev3 .auto', b + 1.6); fx(b + 1.6, 'pop', .5);
-    tl.to('#ev3', { y: -12, duration: .5, ease: 'power2.out' }, b + 1.2);
-    inUp('#stamp', b + 3.55, { y: 10, s: 1.2 }); fx(b + 3.55, 'ding', .8);
+    inUp('#cal', b - .1, { y: 50, d: .8 }); fx(b - .1, 'swoosh', .4);
+    inUp('#hc1', b + .15, { x: 60, y: 0, d: .6 }); fx(b + .15, 'pop', .45);
+    inUp('#hc2', b + 1.15, { x: 60, y: 0, d: .6 }); fx(b + 1.15, 'pop', .45);
+    inUp('#hc3', b + 2.5, { x: 60, y: 0, d: .6 }); fx(b + 2.5, 'pop', .45);
+    pop('#s11 .hc .ok', b + 3.3, { st: .12, s: .3 }); fx(b + 3.3, 'ding', .55);
+    CALF.forEach((el, k) => { const t = b + 4.0 + k * .085; tl.fromTo(el, { autoAlpha: 0, scale: .6 }, { autoAlpha: 1, scale: 1, duration: .3, ease: 'back.out(2)' }, t); if (k % 4 === 0) fx(t, 'tap', .28); });
+    CAL_T0 = b + 4.0;
+    inUp('#stamp', b + 6.2, { y: 10, s: 1.2 }); fx(b + 6.2, 'ding', .8);
   }
   /* S12 — HUMAN */
   { const b = n0(12);
-    inUp('#s12k', b - .1, { y: 20 }); inUp('#s12q', b + .15, { y: 30, d: .8 });
+    inUp('#s12k', b - .2, { y: 20 });
     const hf = $$('#s12 .hf'), ha = $$('#s12 .harr');
-    inUp(hf[0], b + 3.6, { y: 15, d: .5 }); inUp(ha[0], b + 3.95, { x: -10, y: 0, d: .4 });
-    inUp(hf[1], b + 4.2, { y: 15, d: .5 }); fx(b + 4.2, 'pop', .5); inUp(ha[1], b + 4.7, { x: -10, y: 0, d: .4 });
-    inUp(hf[2], b + 5.0, { y: 15, d: .5 });
+    inUp(hf[0], b + .3, { y: 15, d: .5 }); fx(b + .3, 'pop', .4); inUp(ha[0], b + 3.3, { x: -10, y: 0, d: .4 });
+    inUp(hf[1], b + 3.6, { y: 15, d: .5 }); fx(b + 3.6, 'pop', .5); inUp(ha[1], b + 5.6, { x: -10, y: 0, d: .4 });
+    inUp(hf[2], b + 5.9, { y: 15, d: .5 }); fx(b + 5.9, 'pop', .4);
+    tl.to(hf[1], { scale: 1.06, duration: .25, yoyo: true, repeat: 1, ease: 'power2.out' }, b + 4.4);
     inUp('#s12b', b + 7.6, { y: 40, d: .9 }); fx(b + 7.6, 'swoosh', .5);
     inUp('#s12c', b + 11.0, { y: 25, d: .8 }); fx(b + 11.0, 'chime', .6);
   }
-  /* S1 — 2027 OPPORTUNITY */
-  { const b = n0(1);
-    tl.fromTo('#s1 .year', { autoAlpha: 0, y: 70, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out' }, b - .1); fx(b - .15, 'whoosh', .6);
-    inUp('#s1 .line .w', b + 2.1, { y: 50, st: .2, d: .6 });
-    inUp('#s1 .chip', b + 5.4, { y: 20 });
-    inUp('#s1 .badge', b + 8.0, { y: 20 }); fx(b + 8.0, 'pop', .5);
-    tl.fromTo('#s1 .ring', { autoAlpha: 0, scale: .85 }, { autoAlpha: 1, scale: 1, duration: .8, ease: 'back.out(1.4)' }, b + 10.6);
-    tl.fromTo('#s1arc', { attr: { 'stroke-dashoffset': 1646.2 } }, { attr: { 'stroke-dashoffset': 329.2 }, duration: 1.7, ease: 'power2.out' }, b + 10.9);
-    fx(b + 10.9, 'rise', .7); fx(b + 12.55, 'impact', .9);
-    tl.to('#s1 .ring .num', { scale: 1.08, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, b + 12.55);
-  }
-  /* S15 — PROGRAM SUMMARY */
-  { const b = n0(15);
-    inUp('#s15 .kicker', st(15) + .3, { y: 20 }); inUp('#s15 .h1', st(15) + .45, { y: 30 });
-    inUp('#pc1', b - .1, { y: 50 }); fx(b - .1, 'pop', .55);
-    inUp('#pc2', b + 2.7, { y: 50 }); fx(b + 2.7, 'pop', .55);
-    inUp('#pc3', b + 5.45, { y: 50 }); fx(b + 5.45, 'pop', .55);
-    inUp('#ty1', b + 5.9, { x: -20, y: 0, d: .5 }); inUp('#ty2', b + 7.1, { x: -20, y: 0, d: .5 });
-    tl.to(['#ty1', '#ty2'], { backgroundColor: '#DFF3EA', duration: .35, stagger: .2 }, b + 8.75); fx(b + 8.75, 'ding', .7);
-    tl.to('#pc3', { y: -12, duration: .5, ease: 'power2.out' }, b + 8.75);
-  }
   /* S13 — CTA */
   { const b = n0(13);
-    inUp('#s13 .kicker', st(13) + .3, { y: 20 });
-    tl.fromTo('#s13f', { width: 0 }, { width: '100%', duration: 2.2, ease: 'power2.inOut' }, b + .2); fx(b + .2, 'rise', .45);
-    pop('#s13d2', b + 2.35); inUp('#s13t2', b + 2.4, { y: 10 }); fx(b + 2.35, 'pop', .6);
-    inUp('#s13a', b + 4.0, { y: 40, d: .8 }); inUp('#s13b', b + 6.6, { y: 40, d: .8 }); fx(b + 6.6, 'swoosh', .5);
+    inUp('#s13k', st(13) + .3, { y: 20 });
+    inUp('#s13a', b - .1, { y: 30, d: .8 });
+    inUp('#s13b', b + 3.2, { y: 40, d: .8 }); fx(b + 3.2, 'swoosh', .5);
     inUp('#s13ph', st(13) + .35, { y: 120, d: 1.1 });
-    tl.fromTo('#s13u', { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(1.7)' }, b + 8.4); fx(b + 8.4, 'chime', .8);
+    tl.fromTo('#s13u', { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(1.7)' }, b + 5.6); fx(b + 5.6, 'chime', .8);
   }
   /* S16 — OUTRO: ownership & contact */
   { const b = n0(16);
@@ -259,7 +245,7 @@
     tl.fromTo('#s16hr', { scaleX: 0 }, { scaleX: 1, duration: .7, ease: 'power2.inOut' }, b + 2.4);
     inUp('#s16own', b + 3.6, { y: 25, d: .8 }); fx(b + 3.6, 'chime', .7);
     inUp('#s16ct .cp', b + 4.6, { y: 20, st: .25, d: .55 }); fx(b + 4.6, 'pop', .45); fx(b + 4.85, 'pop', .45); fx(b + 5.1, 'pop', .45);
-    inUp('#s16cp', b + 5.7, { y: 10 }); inUp('#s16fine', b + 6.1, { y: 10 });
+    inUp('#s16cp', b + 5.7, { y: 10 });
   }
   /* S18 — HealSE sign-off: homepage hero message */
   { const b = st(18);
@@ -286,12 +272,7 @@
   function ambient(t) {
     tNow = t;
     // Ken Burns
-    kb('#s1 .bgimg', 1, 1.12, 1.0, -30); kb('#s2 .bgimg', 2, 1.0, 1.1, 20); kb('#s12 .bgimg', 12, 1.12, 1.0, 25); kb('#s7photo .bgimg', 7, 1.12, 1.0, 0);
-    // dust
-    if (t > st(1) - 1 && t < en(1) + 1) dusts.forEach(d => { const y = ((d.y - d.v * t) % 1080 + 1080) % 1080; const x = d.x + Math.sin(t * .6 + d.ph) * 14;
-      d.el.style.transform = `translate(${x}px,${y}px)`; d.el.style.opacity = d.a * (.6 + .4 * Math.sin(t * 1.3 + d.ph)); });
-    // S1 counter
-    num('#s1num', t, n0(1) + 10.9, 1.7, 80);
+    kb('#s2 .bgimg', 2, 1.0, 1.1, 20); kb('#s12 .bgimg', 12, 1.12, 1.0, 25); kb('#s7photo .bgimg', 7, 1.12, 1.0, 0);
     // S7 timer + waveform
     const rs = n0(7) + 6.45; const el = Math.max(0, t - rs) + 2;
     setTxt($('#tmr'), '00:' + String(Math.floor(el)).padStart(2, '0'));
@@ -318,7 +299,9 @@
       for (; k < NL.length; k++) NL[k].setAttribute('stroke-opacity', '0');
     }
     // chapter label
-    const ch = t < st(1) ? 0 : t < st(10) ? 1 : t < st(13) ? 2 : 3;
+    const ch = t < st(7) ? 0 : t < st(10) ? 1 : t < st(13) ? 2 : 3;
+    // S11 day counter
+    if (t > st(11) - .5 && t < en(11) + .5) setTxt($('#calN'), String(CALF.filter((e, k) => t >= CAL_T0 + k * .085 + .1).length));
     chEls.forEach((e, k) => { e.style.opacity = k === ch ? 1 : 0; }); setTxt($('#chno'), String(ch + 1));
     // blobs drift
     $$('.blob').forEach((b, k) => { b.style.transform = `translate(${Math.sin(t * .25 + k) * 40}px,${Math.cos(t * .2 + k * 1.3) * 30}px)`; });

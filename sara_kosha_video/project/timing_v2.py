@@ -2,9 +2,8 @@ import json, subprocess, sys
 A, P = sys.argv[1], sys.argv[2]
 ORDER = [  # (dom id, narration file, pre-pad, post-pad)
     ('s6', 'v3_a', .5, .9), ('s17', 'v3_b', .7, 1.6), ('s2', 'n02b', .5, .867938), ('s7', 'n07', .6, .45),
-    ('s8', 'n08', .4, .45), ('s9', 'n09', .6, .45), ('s1', 'v2_opp', .8, .45), ('s15', 'v2_prog', .5, .5),
-    ('s10', 'n10', .6, .45), ('s11', 'n11', .4, .45), ('s12', 'n12', .6, .6), ('s13', 'v2_cta', .6, .45),
-    ('s16', 'v2_outro', .6, 2.8), ('s18', None, 0, 7.6)]
+    ('s8', 'n08', .4, .45), ('s9', 'n09', .6, .45), ('s10', 'v4_core', .6, .7), ('s11', 'v4_rec', .5, .5),
+    ('s12', 'n12', .6, .6), ('s13', 'v4_cta', .6, .9), ('s16', 'v2_outro', .6, 2.8), ('s18', None, 0, 7.6)]
 t = 0; out = []
 for k, (sid, au, pre, post) in enumerate(ORDER):
     d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{A}/{au}.mp3']).decode()) if au else 0.0

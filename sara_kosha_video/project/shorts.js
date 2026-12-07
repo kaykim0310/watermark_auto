@@ -34,7 +34,7 @@
   const pop = (sel, t, o = {}) => tl.fromTo(sel, { autoAlpha: 0, scale: o.s ?? .6 }, { autoAlpha: 1, scale: 1, duration: o.d ?? .5, ease: 'back.out(1.8)', stagger: o.st ?? 0 }, t);
 
   const MODE = { v2: 'wipe', v3: 'fade', v4: 'fade', v5: 'wipe', v6: 'fade' };
-  gsap.set(['#v1', '#v1chip', '#v1t1', '#v1t2'], { autoAlpha: 1 });
+  gsap.set(['#v1', '#v1t1', '#v1t2', '#v1t3'], { autoAlpha: 1 });
   tl.set('#v1', { autoAlpha: 1 }, 0);
   for (let k = 1; k < SC.length; k++) {
     const t = SC[k].start, prev = '#' + SC[k - 1].id, cur = '#' + SC[k].id;
@@ -54,17 +54,19 @@
   tl.to('#topbar', { autoAlpha: 1, duration: .35 }, st('v3') + .1);
   tl.to('#topbar', { autoAlpha: 0, duration: .2 }, st('v6') - .25);
 
-  /* V1 — hook */
-  { const b = n0('v1');
-    tl.set(['#v1chip', '#v1t1', '#v1t2'], { autoAlpha: 1 }, 0);
-    tl.fromTo('#v1t2', { scale: 1.06 }, { scale: 1, duration: .6, ease: 'power3.out' }, 0);
-    tl.fromTo('#v1ring', { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(1.5)' }, .1);
-    tl.fromTo('#v1arc', { attr: { 'stroke-dashoffset': 1734.2 } }, { attr: { 'stroke-dashoffset': 346.8 }, duration: 1.4, ease: 'power2.out' }, .3);
-    fx(.3, 'rise', .6); fx(1.7, 'impact', .9);
-    tl.to('#v1ring .num', { scale: 1.08, duration: .16, yoyo: true, repeat: 1 }, 1.7);
-    tl.fromTo('#v1t1', { color: '#ffffff' }, { color: '#7FF0DE', duration: .3, immediateRender: false }, b + sg('v1', 1) - b);
-    pop('#v1tag', b + (sg('v1', 2) - b) + .1); fx(b + (sg('v1', 2) - b) + .1, 'pop', .55);
-    tl.to('#v1ring .num', { scale: 1.1, duration: .18, yoyo: true, repeat: 1 }, sg('v1', 2) + .9); fx(sg('v1', 2) + .9, 'ding', .7);
+  /* V1 — hook: TBM 따로, 위험성평가 따로? */
+  { const b = n0('v1'), s1 = sg('v1', 1);
+    tl.set(['#v1t1', '#v1t2', '#v1t3'], { autoAlpha: 1 }, 0);
+    tl.fromTo(['#v1t2', '#v1t3'], { scale: 1.06 }, { scale: 1, duration: .6, ease: 'power3.out' }, 0);
+    pop('#hk1', .1, { s: .5 }); fx(.1, 'pop', .5);
+    pop('#hk2', .3, { s: .5 }); fx(.3, 'pop', .5);
+    pop('#hk3', .5, { s: .5 }); fx(.5, 'pop', .5);
+    tl.fromTo('#v1w1', { color: '#ffffff' }, { color: '#FFB020', duration: .25, immediateRender: false }, b + 1.05);
+    tl.fromTo('#v1w2', { color: '#ffffff' }, { color: '#FFB020', duration: .25, immediateRender: false }, s1 + .75);
+    tl.to('#hk1', { rotation: -9, x: -18, duration: .5, ease: 'back.out(2)' }, b + 1.05); fx(b + 1.05, 'tap', .5);
+    tl.to('#hk2', { rotation: 7, x: 22, duration: .5, ease: 'back.out(2)' }, s1 + .4); fx(s1 + .4, 'tap', .5);
+    tl.to('#hk3', { rotation: -5, x: -16, duration: .5, ease: 'back.out(2)' }, s1 + .8);
+    pop('#v1q', s1 + 1.1, { s: .3 }); fx(s1 + 1.1, 'buzz', .55);
   }
   /* V2 — SARA AI by 주식회사 힐스 */
   { const s = st('v2'), b = n0('v2');
@@ -119,13 +121,11 @@
   }
   /* V5 — CTA + contact */
   { const s = st('v5'), b = n0('v5');
-    inUp('#v5tl .kicker', s + .15, { y: 20 });
-    tl.fromTo('#v5f', { width: 0 }, { width: '100%', duration: 2.0, ease: 'power2.inOut' }, b + .1); fx(b + .1, 'rise', .45);
-    pop('#v5d2', b + 2.1); inUp('#v5t2', b + 2.15, { y: 10 }); fx(b + 2.1, 'pop', .6);
-    inUp('#v5a', sg('v5', 1) - .05, { y: 40, d: .6 });
-    inUp('#v5b', sg('v5', 2) - .05, { y: 40, d: .6 }); fx(sg('v5', 2), 'swoosh', .5);
-    inUp('#v5ct', sg('v5', 2) + .9, { y: 50, d: .6 }); fx(sg('v5', 2) + .9, 'chime', .75);
-    inUp('#v5ct .row', sg('v5', 2) + 1.15, { x: -20, y: 0, st: .18, d: .4 });
+    inUp('#v5k', s + .15, { y: 20 });
+    inUp('#v5a', sg('v5', 0) - .05, { y: 40, d: .6 });
+    inUp('#v5b', sg('v5', 1) - .05, { y: 40, d: .6 }); fx(sg('v5', 1), 'swoosh', .5);
+    inUp('#v5ct', sg('v5', 1) + 1.0, { y: 50, d: .6 }); fx(sg('v5', 1) + 1.0, 'chime', .75);
+    inUp('#v5ct .row', sg('v5', 1) + 1.25, { x: -20, y: 0, st: .18, d: .4 });
   }
   /* V6 — 위험이 사라지다 (loop-friendly end) */
   { const s = st('v6'), b = n0('v6');
@@ -153,7 +153,7 @@
   function ambient(t) {
     const p1 = clamp(t / en('v1')); $('#v1 .bgimg').style.transform = `scale(${1.14 - .1 * p1})`;
     if (t < en('v1') + .5) dusts.forEach(d => { const y = ((d.y - d.v * t) % 1920 + 1920) % 1920; d.el.style.transform = `translate(${d.x + Math.sin(t * .6 + d.ph) * 14}px,${y}px)`; d.el.style.opacity = d.a; });
-    num('#v1num', t, .3, 1.4, 80);
+    if (t < en('v1') + .5) ['#hk1', '#hk2', '#hk3'].forEach((q, k) => { $(q).style.translate = `0 ${Math.sin(t * 2.2 + k * 2.1) * 8}px`; });
     const rs = window._rs; setTxt($('#vtmr'), '00:' + String(Math.floor(Math.max(0, t - rs) + 2)).padStart(2, '0'));
     if (t > st('v3') && t < en('v3') + .4) bars.forEach((b, k) => { const v = t > rs ? (.25 + .75 * Math.abs(Math.sin(t * 7.3 + k * .9) * Math.sin(t * 3.1 + k * 1.7) + .25 * Math.sin(t * 13 + k))) : .1; b.style.height = (10 + 86 * clamp(v)) + 'px'; });
     const k0 = window._k0; num('#vk1', t, k0, 1.1, 12); num('#vk2', t, k0 + .15, 1.1, 27); num('#vk3', t, k0 + .3, 1.1, 18); num('#vk4', t, k0 + .45, 1.1, 9);

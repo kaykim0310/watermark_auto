@@ -28,6 +28,10 @@ CUES.update({
  'v2_prog': [("업종과 협력형태에 관계없이 컨소시엄당 최대 1억 원까지.", 2), ("모기업의 운영비와 협력업체 구독료,", 1), ("두 가지 방식으로 신청할 수 있습니다.", 1)],
  'v2_cta': [("지원기간은 지원결정일부터 10월 말까지.", 1), ("2027 상생협력사업, 지금 주식회사 힐스의 SARA AI와 함께 준비하세요.", 2)],
  'v2_outro': [("위험이 사라지다, SARA AI.", 3), ("도입 문의는 주식회사 힐스로 연락 주세요.", 1)],
+ 'v4_core': [("SARA AI와 함께라면,", 1), ("위험성평가의 핵심이 매일의 일상이 됩니다.", 1), ("유해위험요인 발굴과 개선대책은 AI 위험성평가로.", 2),
+             ("근로자의 참여와 공유는 음성 TBM으로.", 1), ("위험성평가 실시 내역은 매일의 기록으로 쌓이고,", 1), ("개선 이행 관리는 관리자 화면에서 바로 이어집니다.", 2)],
+ 'v4_rec': [("TBM부터 위험성평가, 개선활동까지.", 2), ("모든 기록이 한곳에 쌓여,", 1), ("필요할 때 언제든 확인할 수 있습니다.", 1)],
+ 'v4_cta': [("말 한마디로 시작하는 위험성평가.", 1), ("지금 주식회사 힐스의\nSARA AI와 함께 시작하세요.", 1)],
 })
 def segs(path, dur):
     out = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'silencedetect=n=-38dB:d=0.22', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -39,7 +43,7 @@ def segs(path, dur):
     if pts[-1] is not None: res.append((pts[-1], dur))
     return res
 def wrap(s, n=26):
-    if len(s) <= n: return s
+    if len(s) <= n or '\n' in s: return s
     mid = len(s) // 2; sp = [i for i, c in enumerate(s) if c == ' ']
     k = min(sp, key=lambda i: abs(i - mid)); return s[:k] + '\n' + s[k + 1:]
 def ts(t):
