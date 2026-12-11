@@ -13,7 +13,7 @@ SHOTS = [
     (en('a'), 'full', dict(src=C(2), ss=1.0)),
     # B KRAS method: office -> bottle -> split pour|spray
     (st('b') + 4.75, 'full', dict(src=C(3), ss=0)),
-    (sg('b', 2) - .05, 'full', dict(src=C(4), ss=1.2)),
+    (sg('b', 3) - .05, 'full', dict(src=C(4), ss=1.2)),
     (en('b'), 'split', dict(l=C(1), lss=0, lx=150, r=C(2), rss=.2, rx=250)),
     # C field: spray close-up -> mixing -> brushing
     (sg('c', 2) - .15, 'full', dict(src=C(5), ss=.3)),
@@ -31,9 +31,7 @@ SHOTS = [
     (sg('e', 3) - .1, 'full', dict(src=C(1), ss=1.0)),
     (sg('e', 3) + 1.9, 'full', dict(src=C(2), ss=1.5)),
     (en('e'), 'full', dict(src=C(9), ss=.3)),
-    # F SARA character: TBM listening -> recording waveform -> presenting hazards
-    (st('f') + 2.75, 'full', dict(src=S(21), ss=.2)),
-    (sg('f', 1) - .1, 'full', dict(src=S(22), ss=.3)),
+    # F SARA presenting the hazard icons while the hook question returns
     (en('f'), 'full', dict(src=S(23), ss=.2)),
     # G/H SARA waving (tagline) -> end card over the same shot
     (T['total'], 'full', dict(src=S(24), ss=0, slow=1.12)),

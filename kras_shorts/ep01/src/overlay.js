@@ -9,7 +9,7 @@
   /* shot cut times — must match build_base.py */
   const CUT = {
     a1: sg('a', 1) - .25,
-    b1: st('b') + 4.75, b2: sg('b', 2) - .05,
+    b1: st('b') + 4.75, b2: sg('b', 3) - .05,
     c1: sg('c', 2) - .15, c2: sg('c', 3) - .15,
     d1: sg('d', 1) - .1, d2: sg('d', 2) - .1, d3: sg('d', 3) - .2,
     e1: sg('e', 1) - .1, e2: sg('e', 1) + .45, e3: sg('e', 2) - .05, e4: sg('e', 3) - .1,
@@ -43,14 +43,14 @@
   tl.to('#hook', { autoAlpha: 0, duration: .15 }, en('a') - .15);
 
   /* B — KRAS method 3 */
-  show('#bK', st('b') + .15, sg('b', 1) - .05, { sfx: 'pop' });
-  show('#bF', sg('b', 1) + .2, CUT.b2, { sfx: 'pop' });
-  tl.fromTo('#bF > *', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .26, stagger: .16, ease: 'back.out(1.8)' }, sg('b', 1) + .2);
+  show('#bK', sg('b', 1) - .05, sg('b', 2) + .1, { sfx: 'pop' });
+  show('#bF', sg('b', 2) + .2, CUT.b2, { sfx: 'pop' });
+  tl.fromTo('#bF > *', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .26, stagger: .16, ease: 'back.out(1.8)' }, sg('b', 2) + .2);
   show('#hL', CUT.b2 + .08, en('b'), { sfx: 'swish', vol: .5 });
   show('#hR', CUT.b2 + .2, en('b'));
-  tl.fromTo('#stamp', { autoAlpha: 0, scale: 2.2 }, { autoAlpha: 1, scale: 1, duration: .22, ease: 'power4.in' }, sg('b', 3) + .95);
+  tl.fromTo('#stamp', { autoAlpha: 0, scale: 2.2 }, { autoAlpha: 1, scale: 1, duration: .22, ease: 'power4.in' }, sg('b', 5) - .05);
   tl.to('#stamp', { autoAlpha: 0, duration: .14 }, en('b') - .14);
-  fx(sg('b', 3) + 1.15, 'stamp', 1);
+  fx(sg('b', 5) + .15, 'stamp', 1);
 
   /* C — field reality */
   fx(en('b') + .1, 'hiss', .55);
@@ -83,11 +83,6 @@
 
   /* F/G — SARA */
   show('#saraLogo', st('f') + .12, st('h') - .05, { y: -14, s: 1, sfx: 'sprout', vol: .85 });
-  tl.set('#flow', { autoAlpha: 1 }, st('f')); tl.to('#flow', { autoAlpha: 0, duration: .2 }, en('f') - .05);
-  const step = (id, t) => { tl.fromTo(id, { autoAlpha: 0, scale: .7 }, { autoAlpha: 1, scale: 1, duration: .32, ease: 'back.out(2)' }, t); fx(t, 'ding', .45); };
-  step('#f1', n0('f') + .15);
-  tl.fromTo('#fa1', { autoAlpha: 0 }, { autoAlpha: 1, duration: .2 }, sg('f', 1) - .15); step('#f2', sg('f', 1));
-  tl.fromTo('#fa2', { autoAlpha: 0 }, { autoAlpha: 1, duration: .2 }, sg('f', 2) - .15); step('#f3', sg('f', 2));
 
   /* H — end card */
   show('#endCard', st('h') - .1, null, { y: 60, s: .96, d: .5, e: 'power3.out', sfx: 'chime', vol: .8 });

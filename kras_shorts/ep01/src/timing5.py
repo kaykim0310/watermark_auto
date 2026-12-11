@@ -2,20 +2,23 @@
 import json, re, subprocess, sys
 A, P = sys.argv[1], sys.argv[2]
 ORDER = [('a', 's1', .1, .25), ('b', 's2', .2, .3), ('c', 's3', .2, .3), ('d', 's4', .2, .3),
-         ('e', 's5', .2, .35), ('f', 's8', .2, .3), ('g', 's9', .25, .3), ('h', None, 0, 2.4)]
+         ('e', 's5', .2, .35), ('f', 's1', .35, .45), ('g', 's9', .2, .3), ('h', None, 0, 2.4)]
 # (caption text, number of speech segments it spans). [[..]] = highlighted keyword
 CAP = {
- 's1': [("[[붓는 것]]과 [[뿌리는 것]],", 1), ("노출이 같을까요?", 1)],
- 's2': [("작업환경측정 결과가 없으면", 1), ("KRAS는 [[하루 취급량]]과 [[휘발성]]으로\n노출수준을 정합니다", 1),
-        ("그래서 같은 물질 [[1L]]면", 1), ("붓든 뿌리든\n[[같은 등급]]이 나옵니다", 1)],
- 's3': [("하지만 현장은 다르죠", 1), ("[[분무]]하면 미스트가 퍼지고", 1), ("[[교반]]하면 증기가 올라오고", 1),
-        ("[[붓]]으로 바르면\n넓은 면에서 증발합니다", 1)],
- 's4': [("[[작업시간]], [[발생원과의 거리]],", 2), ("[[밀폐 정도]]도 노출을 바꿉니다", 1),
-        ("그런데 작업방식·시간·거리는\n[[계산에 없고]]", 1), ("밀폐와 환기는\n[[단순 보정]]뿐입니다", 1)],
- 's5': [("유럽의 [[ECETOC TRA]]는\n작업을 [[PROC]]으로 나눠", 1), ("분무 · 혼합 · 이송을\n따로 보고", 2),
-        ("[[ART]]는 활동 유형과 에너지,\n거리까지 반영합니다", 1)],
- 's8': [("[[SARA AI]]는 매일 TBM에서 근로자가 말한\n[[실제 작업 내용]]을 기록하고", 1), ("AI가 [[위험요인]]을 찾아", 1), ("[[위험성평가]]로 이어줍니다", 1)],
- 's9': [("안전한 오늘을 위해,", 1), ("[[사라]]가 함께할게요!", 1)],
+ 's1': [("[[Pouring]] vs. [[spraying]]:", 1), ("is the exposure the same?", 1)],
+ 's2': [("Without workplace measurement data,", 1),
+        ("[[chemical risk assessment]] sets exposure\nby [[daily quantity]] and [[volatility]]", 2),
+        ("So with 1L of the same substance,", 1), ("pour it or spray it,\nyou get [[the same grade]]", 2)],
+ 's3': [("But the shop floor is different.", 1), ("[[Spraying]] spreads mist,", 1), ("[[stirring]] releases vapor,", 1),
+        ("and [[brushing]] evaporates\nfrom a wide surface.", 1)],
+ 's4': [("[[Task duration]],\n[[distance from the source]],", 2), ("and [[enclosure]] change exposure too.", 1),
+        ("Yet work method, duration and distance\nare [[not in the calculation]],", 1),
+        ("and enclosure and ventilation\nget only a [[simple correction]].", 1)],
+ 's5': [("Europe's [[ECETOC TRA]] sorts tasks\ninto [[PROC]] categories,", 1), ("treating spraying, mixing\nand transfer separately,", 2),
+        ("and [[ART]] factors in activity type,\nenergy and distance.", 1)],
+ 's8': [("Every day at TBM, [[SARA AI]] records\nwhat workers [[actually do]],", 1), ("AI finds the [[hazards]],", 1),
+        ("and links them to\nthe [[risk assessment]].", 1)],
+ 's9': [("For a safe day today,", 1), ("[[SARA]] is with you!", 1)],
 }
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).decode())
 def segs(path, d):
