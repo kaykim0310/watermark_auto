@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>KRAS EP1 overlay</title>
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2) format('woff2');font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Black.woff2) format('woff2');font-weight:900}
+:root{--glass:rgba(6,12,30,.80);--line:rgba(255,255,255,.16);--amber:#FFC53D;--red:#FF5A5F;--green:#3DDC84;--blue:#2F7BFF;--teal:#14B8C8;--navy:#0C1D45}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;color:#fff;letter-spacing:-0.025em}
+.o{position:absolute;opacity:0;visibility:hidden}
+.ic{display:inline-flex;width:1em;height:1em}
+.ic svg{width:100%;height:100%;stroke-width:2.4}
+/* top scrim so white text stays legible on bright footage */
+#scrim{position:absolute;left:0;top:0;width:1080px;height:560px;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.18) 55%,rgba(0,0,0,0));opacity:0}
+/* series pill */
+#pill{left:56px;top:92px;display:flex;align-items:center;gap:14px;background:var(--glass);border:1.5px solid var(--line);border-radius:999px;padding:12px 26px 12px 14px;font-size:32px;font-weight:700}
+#pill b{background:var(--amber);color:#1A1200;border-radius:999px;padding:4px 16px;font-weight:900;font-size:28px}
+/* hook title */
+#hook{left:0;width:1080px;top:205px;text-align:center;font-weight:900;font-size:132px;line-height:1.08;text-shadow:0 6px 28px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.6)}
+#hook .l{display:block;opacity:0;visibility:hidden}
+#hook .l2{color:var(--amber)}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:16px;background:var(--glass);border:1.5px solid var(--line);border-radius:999px;padding:16px 32px 16px 24px;font-size:44px;font-weight:800;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.chip .ic{color:var(--amber);font-size:46px}
+.chip em{font-style:normal;color:var(--amber)}
+.chip .arr{color:rgba(255,255,255,.55);font-weight:700}
+.top{top:250px;left:0;width:1080px;text-align:center}
+.sub{top:352px;left:0;width:1080px;text-align:center}
+.sub .chip{font-size:36px;padding:12px 26px;background:rgba(6,12,30,.68)}
+/* formula */
+#bF{top:250px;left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:14px}
+#bF .t{background:var(--glass);border:1.5px solid var(--line);border-radius:20px;padding:14px 22px;font-size:40px;font-weight:800;text-align:center;line-height:1.15}
+#bF .t small{display:block;font-size:26px;font-weight:600;color:#C9D6F0}
+#bF .t.res{background:var(--amber);color:#1A1200;border-color:transparent}
+#bF .t.res small{color:#5A4300}
+#bF .op{font-size:52px;font-weight:900;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+/* split labels + stamp */
+.half{top:280px;width:540px;text-align:center}
+.half .chip{font-size:46px}
+#hL{left:0}#hR{left:540px}
+#stamp{left:0;width:1080px;top:760px;text-align:center}
+#stamp span{display:inline-block;border:8px solid var(--red);color:#fff;background:rgba(170,20,30,.82);font-size:84px;font-weight:900;padding:14px 44px;border-radius:24px;transform:rotate(-6deg);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+/* checklist card */
+#dCard{left:90px;top:236px;width:900px;background:rgba(6,12,30,.84);border:1.5px solid var(--line);border-radius:30px;padding:26px 34px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#dCard h3{font-size:34px;font-weight:800;color:var(--amber);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:18px;height:74px;border-top:1.5px solid rgba(255,255,255,.09);font-size:40px;font-weight:700;opacity:0;visibility:hidden}
+.row .mk{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.row .nm{flex:1}
+.row .st{font-size:34px;font-weight:800;padding:6px 16px;border-radius:12px}
+.row.ok .mk{background:var(--green);color:#03240F}.row.ok .st{color:var(--green)}
+.row.no .mk{background:var(--red);color:#fff}.row.no .st{color:#fff;background:rgba(255,90,95,.9)}
+.row.tri .mk{background:var(--amber);color:#1A1200}.row.tri .st{color:#1A1200;background:var(--amber)}
+/* PROC tags */
+.proc{top:250px;left:0;width:1080px;text-align:center}
+.proc span{display:inline-block;background:var(--blue);color:#fff;font-size:60px;font-weight:900;border-radius:22px;padding:16px 36px;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.proc span b{font-weight:900;color:#BFD6FF;margin-right:10px}
+#artTags{top:360px;left:0;width:1080px;display:flex;justify-content:center;gap:16px}
+#artTags span{opacity:0;visibility:hidden;background:rgba(6,12,30,.80);border:2px solid var(--teal);color:#fff;font-size:40px;font-weight:800;border-radius:999px;padding:12px 28px}
+/* SARA logo badge + flow */
+#saraLogo{left:0;width:1080px;top:84px;text-align:center}
+#saraLogo div{display:inline-flex;align-items:center;gap:16px;background:rgba(255,255,255,.95);border-radius:999px;padding:12px 30px 12px 22px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#saraLogo img{height:62px}
+#saraLogo span{color:var(--navy);font-size:30px;font-weight:800}
+#flow{left:0;width:1080px;top:1166px;display:flex;justify-content:center;align-items:center;gap:10px}
+#flow .st{display:inline-flex;align-items:center;gap:10px;background:var(--blue);border:2px solid #9EC2FF;border-radius:999px;padding:12px 22px;font-size:33px;font-weight:800;color:#fff;opacity:0;visibility:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#flow .st .ic{font-size:36px}
+#flow .ar{font-size:36px;color:#fff;opacity:0;visibility:hidden;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+/* captions */
+#caps{position:absolute;left:40px;width:1000px;top:1325px;height:300px}
+.cap{position:absolute;left:0;right:0;top:0;text-align:center;opacity:0;visibility:hidden}
+.cap span{display:inline-block;background:rgba(3,8,22,.84);border:1.5px solid rgba(255,255,255,.10);color:#fff;font-size:48px;font-weight:800;line-height:1.36;padding:16px 30px;border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.cap em{font-style:normal;color:var(--amber)}
+.cap.bubble span{position:relative;background:#fff;color:var(--navy);font-size:58px;font-weight:900;border:4px solid var(--blue);border-radius:44px;padding:20px 44px}
+.cap.bubble em{color:var(--blue)}
+.cap.bubble span::before{content:'';position:absolute;left:50%;top:-30px;margin-left:-22px;border:22px solid transparent;border-bottom:30px solid var(--blue);border-top:0}
+.cap.bubble span::after{content:'';position:absolute;left:50%;top:-22px;margin-left:-17px;border:17px solid transparent;border-bottom:24px solid #fff;border-top:0}
+/* end card */
+#endCard{left:80px;width:920px;top:1040px;background:rgba(255,255,255,.96);border-radius:40px;padding:34px 40px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);color:var(--navy)}
+#endCard .lg{height:150px}
+#endCard .tg{font-size:44px;font-weight:900;margin-top:6px}
+#endCard .tg em{font-style:normal;color:#22A447}
+#endCard .pl{display:inline-flex;align-items:center;gap:12px;margin-top:16px;background:linear-gradient(90deg,#1D4ED8,#14B8C8,#22C55E);color:#fff;font-size:34px;font-weight:800;border-radius:999px;padding:10px 30px}
+#endCard .nx{margin-top:22px;font-size:34px;font-weight:800;color:#33415C}
+#endCard .nx b{color:#D97706}
+#endCard .hs{height:44px;margin-top:18px;opacity:.9}
+</style></head>
+<body><div id="stage">
+<div id="scrim"></div>
+<div id="pill" class="o"><b>EP.1</b>KRAS 화학물질 위험성평가의 한계</div>
+
+<!-- A: hook -->
+<div id="hook" class="o" style="opacity:1;visibility:visible"><span class="l l1">같은 1L,</span><span class="l l2">같은 위험?</span></div>
+
+<!-- B -->
+<div id="bK" class="o top"><span class="chip"><i data-i="clipboard-check"></i>KRAS 화학물질 위험성평가</span></div>
+<div id="bF" class="o"><div class="t">하루 취급량<small>g·kg·ton</small></div><div class="op">+</div><div class="t">휘발성<small>끓는점</small></div><div class="op">→</div><div class="t res">노출수준<small>1 ~ 4</small></div></div>
+<div id="hL" class="o half"><span class="chip"><i data-i="droplets"></i>붓기 <em>1L</em></span></div>
+<div id="hR" class="o half"><span class="chip"><i data-i="spray-can"></i>뿌리기 <em>1L</em></span></div>
+<div id="stamp" class="o"><span>같은 등급!</span></div>
+
+<!-- C -->
+<div id="c1" class="o top"><span class="chip"><i data-i="spray-can"></i>분무 <span class="arr">→</span> <em>미스트 비산</em></span></div>
+<div id="c2" class="o top"><span class="chip"><i data-i="wind"></i>교반 <span class="arr">→</span> <em>증기 발생</em></span></div>
+<div id="c3" class="o top"><span class="chip"><i data-i="paintbrush"></i>브러싱 <span class="arr">→</span> <em>넓은 면 증발</em></span></div>
+
+<!-- D -->
+<div id="d1" class="o top"><span class="chip"><i data-i="timer"></i>작업시간</span></div>
+<div id="d2" class="o top"><span class="chip"><i data-i="move-horizontal"></i>발생원과의 거리</span></div>
+<div id="d3" class="o top"><span class="chip"><i data-i="fan"></i>밀폐 · 환기</span></div>
+<div id="dCard" class="o">
+  <h3>KRAS 노출수준 계산에 들어가는 것</h3>
+  <div class="row ok" id="r1"><span class="mk">✓</span><span class="nm">하루 취급량</span><span class="st">반영</span></div>
+  <div class="row ok" id="r2"><span class="mk">✓</span><span class="nm">휘발성(끓는점)</span><span class="st">반영</span></div>
+  <div class="row no" id="r3"><span class="mk">✕</span><span class="nm">작업방식 (분무·교반·브러싱)</span><span class="st">없음</span></div>
+  <div class="row no" id="r4"><span class="mk">✕</span><span class="nm">작업시간</span><span class="st">없음</span></div>
+  <div class="row no" id="r5"><span class="mk">✕</span><span class="nm">발생원과의 거리</span><span class="st">없음</span></div>
+  <div class="row tri" id="r6"><span class="mk">△</span><span class="nm">밀폐 · 국소배기</span><span class="st">단순 보정</span></div>
+</div>
+
+<!-- E -->
+<div id="e1" class="o top"><span class="chip"><i data-i="globe"></i>유럽 <em>ECETOC TRA</em></span></div>
+<div id="e2" class="o sub"><span class="chip">작업을 <em>PROC 코드</em>로 분류</span></div>
+<div id="p1" class="o proc"><span><b>PROC 7</b>분무</span></div>
+<div id="p2" class="o proc"><span><b>PROC 5</b>혼합</span></div>
+<div id="p3" class="o proc"><span><b>PROC 8a/b</b>이송</span></div>
+<div id="eA" class="o top"><span class="chip"><i data-i="factory"></i><em>ART</em> 노출 모델</span></div>
+<div id="artTags" class="o"><span>활동 유형</span><span>에너지</span><span>거리</span></div>
+
+<!-- F/G: SARA -->
+<div id="saraLogo" class="o"><div><img src="assets/logo_full.png" alt=""><span>AI 안전 코디네이터</span></div></div>
+<div id="flow" class="o">
+  <span class="st" id="f1"><i data-i="mic"></i>TBM 음성 기록</span><span class="ar" id="fa1">›</span>
+  <span class="st" id="f2"><i data-i="sparkles"></i>AI 위험요인</span><span class="ar" id="fa2">›</span>
+  <span class="st" id="f3"><i data-i="clipboard-check"></i>위험성평가</span>
+</div>
+
+<!-- H: end card -->
+<div id="endCard" class="o">
+  <img class="lg" src="assets/logo_full.png" alt="">
+  <div class="tg">위험이 <em>사라지다</em></div>
+  <div class="pl">AI 안전 코디네이터 · SARA</div>
+  <div class="nx">KRAS 위험성평가의 한계 시리즈 · <b>2편에서 계속</b></div>
+  <img class="hs" src="assets/healse_h.png" alt="">
+</div>
+
+<div id="caps"></div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="timing.js"></script>
+<script src="overlay.js"></script>
+</body></html>
