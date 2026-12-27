@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>위험지도 장면</title><style>
+@font-face{font-family:P;src:url(PretendardVariable.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:P;position:relative;color:#1f2937}
+.bg{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.card{position:absolute;left:1092px;top:44px;width:790px;background:#fff;border-radius:28px;padding:26px 30px 24px;box-shadow:0 30px 80px rgba(20,50,40,.32),0 0 0 10px rgba(16,185,129,.12)}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.top h1{font-size:33px;font-weight:800;letter-spacing:-.02em;flex:1}
+.save{background:#fffaeb;border-radius:14px;padding:11px 18px;font-size:22px;font-weight:600;display:flex;gap:9px;align-items:center}
+.kinds{display:flex;gap:10px;align-items:center;font-size:21px;color:#64748b;margin-bottom:16px}
+.k{border:2px solid #e2e8f0;border-radius:99px;padding:6px 20px;color:#94a3b8;font-weight:600}
+.k.on{background:#fee2e2;border-color:#ef4444;color:#b91c1c;box-shadow:0 0 0 4px rgba(239,68,68,.15)}
+.map{position:relative;border-radius:20px;overflow:hidden;height:510px}
+.map img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.pin{position:absolute;width:62px;height:62px;border-radius:50%;border:5px solid #fff;color:#fff;font-weight:800;font-size:30px;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.r{background:#ef4444}.y{background:#fbbf24}
+.pin.r::before{content:"";position:absolute;inset:-20px;border-radius:50%;border:5px solid rgba(239,68,68,.6)}
+.li{display:flex;align-items:center;gap:15px;margin-top:13px;font-size:26px;font-weight:600}
+.n{width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;flex:none}
+.t{border-radius:99px;padding:5px 16px;font-size:20px;font-weight:700;flex:none}.t.r{background:#fee2e2;color:#b91c1c}.t.y{background:#fef3c7;color:#b45309}
+.m{flex:1;background:#fffaeb;border-radius:12px;padding:9px 18px}
+.note{position:absolute;right:38px;top:12px;font-size:17px;color:#475569;font-weight:500}
+.cap{position:absolute;left:0;right:0;bottom:34px;text-align:center}
+.cap span{display:inline-block;background:rgba(10,18,30,.78);color:#fff;font-size:42px;font-weight:700;padding:10px 30px;border-radius:14px}.cap b{color:#ff8a80}
+</style><img class="bg" src="../sara_stills/4_office.png">
+<div class="note">화면 속 내용은 시연용 예시</div>
+<div class="card"><div class="top"><h1>사업장 배치도 위험지도</h1><div class="save"><svg width="24" height="24" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v4h16v-4"/></svg>이미지로 저장</div></div>
+<div class="kinds">핀 종류:<span class="k on">고위험</span><span class="k">중위험</span><span class="k">저위험</span></div>
+<div class="map"><img src="../sara_stills/map_photo.png"><div class="pin r" style="left:21.5%;top:41%">1</div><div class="pin r" style="left:49.5%;top:31%">2</div><div class="pin y" style="left:75%;top:33%">3</div></div>
+<div class="li"><span class="n r">1</span><span class="t r">고위험</span><span class="m">분무 도장 — 유기용제 증기·미스트</span></div>
+<div class="li"><span class="n r">2</span><span class="t r">고위험</span><span class="m">국소배기 — 후드 흡입 약함</span></div>
+<div class="li"><span class="n y">3</span><span class="t y">중위험</span><span class="m">세척 작업 — 얇은 장갑, 피부 접촉</span></div></div>
+<div class="cap"><span><b>Red pins</b> first: see what to fix first.</span></div></html>
