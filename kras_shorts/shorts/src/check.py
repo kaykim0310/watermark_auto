@@ -10,6 +10,8 @@ run = lambda *c: subprocess.run(c, capture_output=True)
 def check(n):
     T = json.load(open(f'{HERE}/t{n}.json')); F = f'{V}/{n}/final.mp4'; msg = []; w, h = 270, 480
     raw = np.frombuffer(run('ffmpeg', '-v', 'error', '-i', F, '-vf', f'scale={w}:{h}', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-').stdout, np.uint8).reshape(-1, h, w, 3); want = round(T['total'] * 30)
+    sar = run('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,sample_aspect_ratio,pix_fmt', '-of', 'csv=p=0', F).stdout.decode().strip()
+    if sar != '1080,1920,1:1,yuv420p': msg.append('wrong picture format ' + sar)
     if len(raw) != want: msg.append(f'{len(raw)} frames, planned {want}')
     d = np.array([np.abs(raw[i + 1, ::3, ::3].astype(int) - raw[i, ::3, ::3]).mean() for i in range(len(raw) - 1)]); still = 0
     for i, x in enumerate(d):

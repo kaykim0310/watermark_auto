@@ -41,7 +41,7 @@ def cmd(k, extra):
     if 'pip' in k:      # SARA in a bubble: talking loop, circle mask, white ring (made by the long-form base.py)
         c += ['-ss', str(k['pip']), '-i', f'{W}/pip.mp4', '-loop', '1', '-i', f'{W}/pip_mask.png', '-loop', '1', '-i', f'{W}/pip_ring.png']; X, Y = 56, 1270
         g += f";[4:v]format=gray[pm];[3:v]setpts=N/{FPS}/TB[pt];[pt][pm]alphamerge[pp];[z][pp]overlay={X}:{Y}[pq];[pq][5:v]overlay={X - 20}:{Y - 20},format=yuv420p[pz]"; m = '[pz]'
-    return c + ['-filter_complex', g, '-map', m, '-an'] + extra
+    return c + ['-filter_complex', g + f';{m}setsar=1[out]', '-map', '[out]', '-an'] + extra      # square pixels: the scaling above leaves a wrong pixel shape in the file, and Windows then refuses to open it
 
 
 def render(n):
