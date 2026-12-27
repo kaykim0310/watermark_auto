@@ -1,6 +1,6 @@
 // what only the vertical edits have: hook title, chapter tag, closing card, captions on two lines
 export default async ({ T, tl, el, $, $$, show }) => {
-  const v = T.v, st = $('#stage');
+  const v = T.v, st = $('#stage'); if (v.only) return;   // only the phone is wanted (skit.js)
   show(el(`<div class="o hk">${v.title}</div>`, st), v.hook[0], v.hook[1], 'pop', 'pop');
   v.tags.forEach(([a, b, t]) => show(el(`<div class="o dm"><span class="pill"><b>DEMO</b>${t}</span></div>`, st), a, b, 'pop'));
   show(el('<div class="o nt">화면 속 내용은 시연용 예시</div>', st), v.tags[0][0], v.out, 'fade');

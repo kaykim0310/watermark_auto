@@ -1,7 +1,7 @@
 // node still.js n t1 t2 ... -> $LF_WORK/v/n/ov_<t>.jpg : overlay on the stills of "base.py n still ..."; also writes sfx<n>.json
 const open = require('../../longform/src/page'), { execFileSync } = require('child_process'), fs = require('fs'), W = process.env.LF_WORK;
 (async () => {
-  const [n, ...ts] = process.argv.slice(2), O = `${W}/v/${n}`, { b, p, cdp } = await open(`../../shorts/src/t${n}.json`);
+  const [n, ...ts] = process.argv.slice(2), O = `${W}/v/${n}`, { b, p, cdp } = await open(JSON.parse(fs.readFileSync(`${__dirname}/t${n}.json`)).skit ? `../../shorts/src/skit.html?t=t${n}.json` : `../../shorts/src/t${n}.json`);
   fs.writeFileSync(`${__dirname}/sfx${n}.json`, JSON.stringify(await p.evaluate(() => window.SFX.filter(s => s.t < window.TOTAL))));
   for (const t of ts.map(Number)) {
     await p.evaluate(t => { window.seek(0); window.seek(t) }, t);

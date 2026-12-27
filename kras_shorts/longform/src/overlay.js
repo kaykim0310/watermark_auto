@@ -146,7 +146,7 @@ window.READY = (async () => {
   go(p1, p2, A('n24', -.72)); tap(tb, 240, 250, A('n24', -.15)); press('#mic', A('n24', -.15));
   tl.to('#mic', { backgroundColor: '#ef4444', duration: .15 }, A('n24', -.12)).set('#r0', { autoAlpha: 0 }, A('n24', -.1)).set('#r1', { autoAlpha: 1 }, A('n24', -.1));
   for (let k = 0; k < 9; k++) tl.fromTo('#pul', { scale: 1, opacity: .45 }, { scale: 1.5, opacity: 0, duration: .9, immediateRender: false }, A('n24', k * .95));
-  const tx = $('#tx'); [['오늘은 부스에서 시너로 분무 도장합니다. ', .1, 2.9], ['후드 흡입이 좀 약하고, ', 3.0, 5.1], ['장갑이 얇아서 손에 자꾸 묻어요.', 5.15, 7.7]].forEach(([s, a, b]) => type(el('<span></span>', tx), s, A('n24', a), A('n24', b)));
+  const tx = $('#tx'); (T.v && T.v.say || [['오늘은 부스에서 시너로 분무 도장합니다. ', .1, 2.9], ['후드 흡입이 좀 약하고, ', 3.0, 5.1], ['장갑이 얇아서 손에 자꾸 묻어요.', 5.15, 7.7]]).forEach(([s, a, b]) => type(el('<span></span>', tx), s, A('n24', a), A('n24', b)));
   tl.to('#mic', { backgroundColor: '#6fc274', duration: .2 }, A('n24', 8.2)).set('#r1', { autoAlpha: 0 }, A('n24', 8.2));
   tl.to('#tx', { borderColor: '#1d4ed8', duration: .2, yoyo: true, repeat: 3 }, A('n25', 2.8));
   tap(tb, 240, 752, A('n25', 4.35)); press('#ab', A('n25', 4.35));

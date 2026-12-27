@@ -18,7 +18,7 @@ def check(n):
         still = still + 1 if x < .05 else 0
         if still == 20: msg.append(f'picture stands still at {i / 30:.1f}s')
     if raw.mean((1, 2, 3)).min() < 25: msg.append(f'black picture at {raw.mean((1, 2, 3)).argmin() / 30:.1f}s')
-    cuts = [round(s['t0'] * 30) for s in T['shots'][1:]]; jumps = [i + 1 for i in np.where(d > 18)[0] if min(abs(i + 1 - c) for c in cuts) > 1]
+    cuts = [round(t * 30) for t in [s['t0'] for s in T['shots'][1:]] + T.get('jumps', [])]; jumps = [i + 1 for i in np.where(d > 18)[0] if min(abs(i + 1 - c) for c in cuts) > 1]
     if jumps: msg.append('unplanned jump at ' + ', '.join(f'{j / 30:.2f}s' for j in jumps))
     e = run('ffmpeg', '-hide_banner', '-nostats', '-i', F, '-af', 'ebur128=peak=true', '-f', 'null', '-').stderr.decode()[-900:]; lufs, peak = re.search(r'I:\s+(-[\d.]+)', e)[1], re.search(r'Peak:\s+(-?[\d.]+)', e)[1]
     a = np.frombuffer(run('ffmpeg', '-v', 'error', '-i', F, '-ac', '1', '-ar', '8000', '-f', 'f32le', '-').stdout, np.float32)

@@ -52,6 +52,8 @@ for i in range(nb):
     cur += k * (target[i] - cur); g[i] = cur
 gain = np.interp(np.arange(N), np.arange(nb) * w + w / 2, g)
 m *= gain[:, None]
+for a, b in T.get('mute', []):      # silences of a skit
+    tt = np.arange(N) / SR; m *= np.clip(np.maximum((a - tt) / .02 + 1, (tt - b) / .02 + 1), 0, 1)[:, None]
 # end: let music's own outro play, then a gentle tail fade over the last 1.2 s
 tail = int(2.6 * SR); endi = int(T['total'] * SR)
 m[endi - tail:endi] *= np.linspace(1, 0, tail)[:, None] ** 1.5
@@ -130,13 +132,26 @@ def hiss(d=.95):
     t = t_(d); x = hp(rng.standard_normal(len(t)), 2600)
     env = np.minimum(1, t / .05) * np.exp(-np.maximum(0, t - .3) / .22)
     return onepole_lp(x, 9000) * env
+def cricket(d=1.15):      # the sound of an awkward silence
+    y = np.zeros(int(d * SR))
+    for o in (.04, .62):
+        for i in range(4): t = t_(.05); g = np.sin(2 * np.pi * 4350 * t) * np.sin(np.pi * t / .05) ** 2; st = int((o + i * .068) * SR); y[st:st + len(g)] += g
+    return y
+def scratch(d=.34):       # needle pulled off the record
+    t = t_(d); u = t / d; f = 500 + 2600 * np.sin(np.pi * np.minimum(1, u * 1.25)) ** 2; ph = 2 * np.pi * np.cumsum(f) / SR
+    return (.5 * np.sign(np.sin(ph)) * .4 + onepole_lp(rng.standard_normal(len(t)), f * 1.6)) * np.minimum(1, t / .004) * (1 - u) ** .6
+def rim():                # ba-dum-tss
+    y = np.zeros(int(1.25 * SR))
+    for o, f0, g in ((0, 210, .8), (.15, 150, .95)):
+        t = t_(.3); ph = 2 * np.pi * np.cumsum(f0 * (.75 + .5 * np.exp(-t / .03))) / SR; s = np.sin(ph) * np.exp(-t / .09) + hp(rng.standard_normal(len(t)), 1500) * np.exp(-t / .018) * .35; st = int(o * SR); y[st:st + len(s)] += s * g
+    t = t_(.9); s = hp(rng.standard_normal(len(t)), 5200) * np.exp(-t / .26) * .55; st = int(.34 * SR); y[st:st + len(s)] += s; return y
 def stamp(): return impact(.5) * .8 + np.pad(click(), (0, int(.5 * SR) - len(click())))[: int(.5 * SR)] * .5
 
 SYN = {
     'whoosh': (lambda: whoosh(.8, 300, 3600), -17), 'swoosh': (lambda: whoosh(.42, 600, 5200, .8), -25),
     'swish': (lambda: whoosh(.3, 900, 6000), -24), 'pop': (pop, -23), 'click': (click, -20), 'tap': (tap, -19),
     'ding': (ding, -22), 'chime': (chime, -21), 'rise': (rise, -24), 'impact': (impact, -14), 'buzz': (buzz, -27),
-    'dissolve': (dissolve, -19), 'sprout': (sprout, -21), 'hiss': (hiss, -26), 'stamp': (stamp, -17)}
+    'dissolve': (dissolve, -19), 'sprout': (sprout, -21), 'hiss': (hiss, -26), 'stamp': (stamp, -17), 'cricket': (cricket, -25), 'scratch': (scratch, -19), 'rim': (rim, -15)}
 sfx = np.zeros(N)
 for ev in json.load(open(SFXF)):
     fn, db = SYN[ev['type']]; s = fn(); s = s / (np.abs(s).max() + 1e-9) * 10 ** (db / 20) * ev['vol']
