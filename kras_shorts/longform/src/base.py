@@ -17,6 +17,7 @@ def chain(k, w, h, i):
     """filter chain for one source -> w x h, constant 30 fps, held on its last frame if it runs out"""
     f = []
     if k['src'] in CROP: f.append('crop=%d:%d:%d:%d' % CROP[k['src']])
+    if k.get('zoom'): z, zx, zy = k['zoom']; f.append(f"crop=iw/{z}:ih/{z}:(iw-iw/{z})*{zx}:(ih-ih/{z})*{zy}")
     pan = k.get('pan', .5)
     if k.get('flip'): f.append('hflip')
     f.append(f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}:(iw-{w})*{pan}:(ih-{h})/2,setsar=1")
@@ -46,7 +47,7 @@ def render(n):
         fin = f'[{last}]'
     if 'pip' in sh:     # SARA bubble: talking loop, circle mask, white ring
         i = len(src); cmd += ['-ss', str(sh['pip'] % 22), '-i', f'{W}/pip.mp4', '-i', f'{W}/pip_mask.png', '-i', f'{W}/pip_ring.png']
-        fc += f";[{i + 1}:v]format=gray[pm];[{i}:v][pm]alphamerge[pp];{fin}[pp]overlay=44:746[pq];[pq][{i + 2}:v]overlay=24:726[pz]"; fin = '[pz]'
+        fc += f";[{i + 1}:v]format=gray[pm];[{i}:v]setpts=N/{FPS}/TB[pt];[pt][pm]alphamerge[pp];{fin}[pp]overlay=44:746[pq];[pq][{i + 2}:v]overlay=24:726[pz]"; fin = '[pz]'
     cmd += ['-filter_complex', fc, '-map', fin, '-an', '-frames:v', str(f1 - f0), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-threads', '2', out]
     r = subprocess.run(cmd, capture_output=True, text=True)
     got = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout.strip()
