@@ -19,7 +19,7 @@ def voice(rec, pieces, gaps, tempo):
 
 
 def plan():
-    t = 0; T = dict(skit=1, title=P.TITLE, voice=[], shots=[], caps=[], mute=[], cues=[], jumps=[]); R = lambda x: round(x, 3)
+    t = 0; T = dict(skit=1, title=P.TITLE, voice=[], shots=[], caps=[], mute=[], soft=[], cues=[], jumps=[]); R = lambda x: round(x, 3)
     for k in P.SHOTS:
         t0 = t
         if 'voice' in k:
@@ -31,6 +31,7 @@ def plan():
         T['shots'].append(dict(t0=R(t0), t1=R(t), src=k['clip'], warp=[(R(a), b) for a, b in warp], zoom=z)); T['cues'] += [dict(t=R(W(a, s)), type=c, vol=v) for a, s, c, v in k.get('cues', [])]
         T['caps'] += [dict(t0=R(max(t0, at(a))), t1=R(min(t, at(b) + .1)), en=e) for a, b, e in k.get('caps', [])]
         if k.get('silence'): T['mute'].append([R(t0), R(t)])
+        if 'soft' in k: T['soft'].append([R(t0), R(t), k['soft']])
         if 'papers' in k: T['papers'] = [R(at(k['papers'])), R(at(k['circle'])), R(t)]
         if 'dur' in k: T['dots'] = [R(t0), R(t)]
         if 'phone' in k: T['app'] = dict(on=R(t0 + k['phone'])); T['jumps'].append(R(t0 + k['phone'] + .07)); say = [(s, R(10 + at(a) - at(P.SAY[0][1])), R(10 + at(b) - at(P.SAY[0][1]))) for s, a, b in P.SAY]; v0 = at(P.SAY[0][1]); T['app']['warp'] = [(R(t0), R(10 + t0 - v0)), (R(t), R(10 + t - v0))]

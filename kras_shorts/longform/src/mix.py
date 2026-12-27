@@ -52,6 +52,8 @@ for i in range(nb):
     cur += k * (target[i] - cur); g[i] = cur
 gain = np.interp(np.arange(N), np.arange(nb) * w + w / 2, g)
 m *= gain[:, None]
+for a, b, k in T.get('soft', []):   # stretches of a skit with quieter music, k = how loud
+    tt = np.arange(N) / SR; m *= (1 - (1 - k) * np.clip(np.minimum((tt - a) / .15 + 1, (b - tt) / .15 + 1), 0, 1))[:, None]
 for a, b in T.get('mute', []):      # silences of a skit
     tt = np.arange(N) / SR; m *= np.clip(np.maximum((a - tt) / .02 + 1, (tt - b) / .02 + 1), 0, 1)[:, None]
 # end: let music's own outro play, then a gentle tail fade over the last 1.2 s
