@@ -1,0 +1,1509 @@
+{
+"total": 397.25,
+"lead": 0.7,
+"S": {
+"a1": 0.6,
+"a2": 8.9,
+"a3": 15.916,
+"n02": 23.087,
+"n03": 28.341,
+"n04": 40.18,
+"n05": 52.879,
+"n06": 65.255,
+"n07": 70.353,
+"n08": 95.171,
+"n09": 102.436,
+"n10": 117.097,
+"n11": 129.159,
+"n12": 133.865,
+"n13": 150.404,
+"n14": 162.937,
+"n15": 166.989,
+"n16": 181.935,
+"n17": 195.356,
+"n18": 205.652,
+"n19": 219.474,
+"n20": 242.9,
+"n21": 248.546,
+"n22": 264.169,
+"n23": 278.195,
+"m23b": 283.295,
+"n24": 292.472,
+"n25": 301.496,
+"n26": 317.563,
+"n27": 337.819,
+"n28": 366.457,
+"m28b": 370.557,
+"n29": 376.746,
+"n30": 388.736
+},
+"E": {
+"a1": 8.55,
+"a2": 15.666,
+"a3": 21.787,
+"n02": 27.841,
+"n03": 39.73,
+"n04": 52.379,
+"n05": 63.955,
+"n06": 69.853,
+"n07": 94.621,
+"n08": 101.937,
+"n09": 116.647,
+"n10": 127.859,
+"n11": 133.365,
+"n12": 149.904,
+"n13": 161.637,
+"n14": 166.49,
+"n15": 181.435,
+"n16": 194.056,
+"n17": 205.152,
+"n18": 218.974,
+"n19": 241.6,
+"n20": 248.046,
+"n21": 263.619,
+"n22": 276.995,
+"n23": 282.845,
+"m23b": 289.173,
+"n24": 300.596,
+"n25": 315.863,
+"n26": 336.319,
+"n27": 365.456,
+"n28": 370.057,
+"m28b": 375.546,
+"n29": 388.135,
+"n30": 392.053
+},
+"voice": [
+{
+"id": "a1",
+"file": "n01",
+"ss": 0,
+"start": 0.6,
+"dur": 7.95
+},
+{
+"id": "a2",
+"file": "m01b",
+"ss": 0,
+"start": 8.9,
+"dur": 6.766
+},
+{
+"id": "a3",
+"file": "n01",
+"ss": 14.4,
+"start": 15.916,
+"dur": 5.871
+},
+{
+"id": "n02",
+"file": "n02",
+"ss": 0,
+"start": 23.087,
+"dur": 4.754
+},
+{
+"id": "n03",
+"file": "n03",
+"ss": 0,
+"start": 28.341,
+"dur": 11.389
+},
+{
+"id": "n04",
+"file": "n04",
+"ss": 0,
+"start": 40.18,
+"dur": 12.199
+},
+{
+"id": "n05",
+"file": "n05",
+"ss": 0,
+"start": 52.879,
+"dur": 11.076
+},
+{
+"id": "n06",
+"file": "n06",
+"ss": 0,
+"start": 65.255,
+"dur": 4.598
+},
+{
+"id": "n07",
+"file": "n07",
+"ss": 0,
+"start": 70.353,
+"dur": 24.268
+},
+{
+"id": "n08",
+"file": "n08",
+"ss": 0,
+"start": 95.171,
+"dur": 6.766
+},
+{
+"id": "n09",
+"file": "n09",
+"ss": 0,
+"start": 102.436,
+"dur": 14.211
+},
+{
+"id": "n10",
+"file": "n10",
+"ss": 0,
+"start": 117.097,
+"dur": 10.762
+},
+{
+"id": "n11",
+"file": "n11",
+"ss": 0,
+"start": 129.159,
+"dur": 4.206
+},
+{
+"id": "n12",
+"file": "n12",
+"ss": 0,
+"start": 133.865,
+"dur": 16.039
+},
+{
+"id": "n13",
+"file": "n13",
+"ss": 0,
+"start": 150.404,
+"dur": 11.233
+},
+{
+"id": "n14",
+"file": "n14",
+"ss": 0,
+"start": 162.937,
+"dur": 3.553
+},
+{
+"id": "n15",
+"file": "n15",
+"ss": 0,
+"start": 166.989,
+"dur": 14.446
+},
+{
+"id": "n16",
+"file": "n16",
+"ss": 0,
+"start": 181.935,
+"dur": 12.121
+},
+{
+"id": "n17",
+"file": "n17",
+"ss": 0,
+"start": 195.356,
+"dur": 9.796
+},
+{
+"id": "n18",
+"file": "n18",
+"ss": 0,
+"start": 205.652,
+"dur": 13.322
+},
+{
+"id": "n19",
+"file": "n19",
+"ss": 0,
+"start": 219.474,
+"dur": 22.126
+},
+{
+"id": "n20",
+"file": "n20",
+"ss": 0,
+"start": 242.9,
+"dur": 5.146
+},
+{
+"id": "n21",
+"file": "n21",
+"ss": 0,
+"start": 248.546,
+"dur": 15.073
+},
+{
+"id": "n22",
+"file": "n22",
+"ss": 0,
+"start": 264.169,
+"dur": 12.826
+},
+{
+"id": "n23",
+"file": "n23",
+"ss": 0,
+"start": 278.195,
+"dur": 4.65
+},
+{
+"id": "m23b",
+"file": "m23b",
+"ss": 0,
+"start": 283.295,
+"dur": 5.878
+},
+{
+"id": "n24",
+"file": "n24",
+"ss": 0,
+"start": 292.472,
+"dur": 8.124
+},
+{
+"id": "n25",
+"file": "n25",
+"ss": 0,
+"start": 301.496,
+"dur": 14.367
+},
+{
+"id": "n26",
+"file": "n26",
+"ss": 0,
+"start": 317.563,
+"dur": 18.756
+},
+{
+"id": "n27",
+"file": "n27",
+"ss": 0,
+"start": 337.819,
+"dur": 27.637
+},
+{
+"id": "n28",
+"file": "n28",
+"ss": 0,
+"start": 366.457,
+"dur": 3.6
+},
+{
+"id": "m28b",
+"file": "m28b",
+"ss": 0,
+"start": 370.557,
+"dur": 4.989
+},
+{
+"id": "n29",
+"file": "n29",
+"ss": 0,
+"start": 376.746,
+"dur": 11.389
+},
+{
+"id": "n30",
+"file": "n30",
+"ss": 0,
+"start": 388.736,
+"dur": 3.317
+}
+],
+"shots": [
+{
+"t0": 0,
+"t1": 2.35,
+"src": "b01",
+"ss": 0.4
+},
+{
+"t0": 2.35,
+"t1": 3.9,
+"src": "b02",
+"ss": 0.5
+},
+{
+"t0": 3.9,
+"t1": 5.65,
+"src": "b03",
+"ss": 0
+},
+{
+"t0": 5.65,
+"t1": 8.61,
+"src": "b04",
+"ss": 1.55,
+"slow": 1.2
+},
+{
+"t0": 8.61,
+"t1": 15.866,
+"src": "s1",
+"ss": 0
+},
+{
+"t0": 15.866,
+"t1": 17.816,
+"src": "s4",
+"ss": 0.3
+},
+{
+"t0": 17.816,
+"t1": 19.616,
+"src": "s2",
+"ss": 0.6
+},
+{
+"t0": 19.616,
+"t1": 22.387,
+"src": "s6",
+"ss": 0.2
+},
+{
+"t0": 22.387,
+"t1": 28.141,
+"src": "q1",
+"ss": 0
+},
+{
+"t0": 28.141,
+"t1": 31.641,
+"src": "b03",
+"ss": 2.0,
+"slow": 1.15,
+"pip": 0.0
+},
+{
+"t0": 31.641,
+"t1": 34.891,
+"src": "b05",
+"ss": 0.3,
+"pip": 3.5
+},
+{
+"t0": 34.891,
+"t1": 39.98,
+"panels": [
+{
+"src": "b05",
+"ss": 0,
+"pan": 0.38
+},
+{
+"src": "b01",
+"ss": 0.4,
+"pan": 0.56
+}
+],
+"pip": 6.75
+},
+{
+"t0": 39.98,
+"t1": 45.18,
+"panels": [
+{
+"src": "ep1/v05",
+"ss": 0,
+"slow": 1.05
+},
+{
+"src": "ep1/v06",
+"ss": 0,
+"slow": 1.05
+}
+],
+"pip": 11.839
+},
+{
+"t0": 45.18,
+"t1": 52.629,
+"panels": [
+{
+"src": "ep1/v08",
+"ss": 0,
+"slow": 1.5
+},
+{
+"src": "ep1/v09",
+"ss": 0,
+"slow": 1.5
+},
+{
+"src": "b13",
+"ss": 0,
+"pan": 0.52,
+"slow": 1.5
+}
+],
+"pip": 17.039
+},
+{
+"t0": 52.629,
+"t1": 58.879,
+"src": "b07",
+"ss": 0,
+"slow": 1.05,
+"pip": 24.488
+},
+{
+"t0": 58.879,
+"t1": 64.555,
+"src": "b06",
+"ss": 0,
+"slow": 1.12,
+"pip": 30.738
+},
+{
+"t0": 64.555,
+"t1": 70.153,
+"src": "q2",
+"ss": 0
+},
+{
+"t0": 70.153,
+"t1": 74.003,
+"src": "b11",
+"ss": 0,
+"pip": 0.0
+},
+{
+"t0": 74.003,
+"t1": 87.303,
+"src": "q2x",
+"ss": 0,
+"pp": 1
+},
+{
+"t0": 87.303,
+"t1": 91.303,
+"src": "b16",
+"ss": 0,
+"pip": 0.0
+},
+{
+"t0": 91.303,
+"t1": 94.921,
+"src": "b12",
+"ss": 0.5,
+"pip": 4.0
+},
+{
+"t0": 94.921,
+"t1": 98.721,
+"src": "b14",
+"ss": 1.0,
+"pip": 7.618
+},
+{
+"t0": 98.721,
+"t1": 102.236,
+"src": "b17",
+"ss": 0,
+"pip": 11.418
+},
+{
+"t0": 102.236,
+"t1": 104.036,
+"src": "b15",
+"ss": 0.9,
+"pip": 14.933
+},
+{
+"t0": 104.036,
+"t1": 110.386,
+"panels": [
+{
+"src": "b11",
+"ss": 0.5,
+"pan": 0.56,
+"slow": 1.25
+},
+{
+"src": "b16",
+"ss": 0.2,
+"pan": 0.5,
+"slow": 1.35
+},
+{
+"src": "ep1/v08",
+"ss": 0,
+"slow": 1.4
+}
+],
+"pip": 16.733
+},
+{
+"t0": 110.386,
+"t1": 112.936,
+"src": "b41",
+"ss": 0,
+"pip": 23.083
+},
+{
+"t0": 112.936,
+"t1": 116.897,
+"src": "b18",
+"ss": 0,
+"pip": 25.633
+},
+{
+"t0": 116.897,
+"t1": 121.597,
+"src": "b13",
+"ss": 0.3,
+"pip": 29.594
+},
+{
+"t0": 121.597,
+"t1": 128.459,
+"src": "q2x",
+"ss": 3.1
+},
+{
+"t0": 128.459,
+"t1": 133.715,
+"src": "q3",
+"ss": 0,
+"slow": 1.05
+},
+{
+"t0": 133.715,
+"t1": 136.465,
+"src": "b19",
+"ss": 0,
+"pip": 0.0
+},
+{
+"t0": 136.465,
+"t1": 141.015,
+"src": "b20",
+"ss": 0,
+"pip": 2.75
+},
+{
+"t0": 141.015,
+"t1": 146.115,
+"src": "b43",
+"ss": 0,
+"slow": 1.03,
+"pip": 7.3
+},
+{
+"t0": 146.115,
+"t1": 150.204,
+"src": "b20",
+"ss": 1.9,
+"pip": 12.4
+},
+{
+"t0": 150.204,
+"t1": 154.504,
+"src": "b19",
+"ss": 0.7,
+"pip": 16.489
+},
+{
+"t0": 154.504,
+"t1": 162.237,
+"src": "q3",
+"ss": 0.2,
+"pp": 1
+},
+{
+"t0": 162.237,
+"t1": 166.789,
+"src": "q4",
+"ss": 0
+},
+{
+"t0": 166.789,
+"t1": 172.939,
+"src": "b23",
+"ss": 0,
+"slow": 1.25,
+"pip": 0.0
+},
+{
+"t0": 172.939,
+"t1": 178.039,
+"src": "b24",
+"ss": 0,
+"slow": 1.05,
+"pip": 6.15
+},
+{
+"t0": 178.039,
+"t1": 181.785,
+"src": "b25",
+"ss": 0,
+"pip": 11.25
+},
+{
+"t0": 181.785,
+"t1": 184.535,
+"src": "b30",
+"ss": 0,
+"pip": 14.996
+},
+{
+"t0": 184.535,
+"t1": 187.035,
+"src": "b29",
+"ss": 0,
+"pip": 17.746
+},
+{
+"t0": 187.035,
+"t1": 190.185,
+"src": "b26",
+"ss": 1.8,
+"pip": 20.246
+},
+{
+"t0": 190.185,
+"t1": 194.656,
+"src": "q4",
+"ss": 0.3
+},
+{
+"t0": 194.656,
+"t1": 199.906,
+"src": "q5",
+"ss": 0
+},
+{
+"t0": 199.906,
+"t1": 201.856,
+"src": "b33",
+"ss": 0,
+"pip": 0.0
+},
+{
+"t0": 201.856,
+"t1": 205.452,
+"src": "b28",
+"ss": 0,
+"pip": 1.95
+},
+{
+"t0": 205.452,
+"t1": 215.102,
+"src": "b30",
+"ss": 0,
+"pp": 1,
+"pip": 5.546
+},
+{
+"t0": 215.102,
+"t1": 219.274,
+"src": "b41",
+"ss": 0.9,
+"pip": 15.196
+},
+{
+"t0": 219.274,
+"t1": 242.2,
+"src": "q5x",
+"ss": 0,
+"pp": 1
+},
+{
+"t0": 242.2,
+"t1": 248.346,
+"src": "q6",
+"ss": 0,
+"slow": 1.03
+},
+{
+"t0": 248.346,
+"t1": 255.546,
+"src": "q6x",
+"ss": 0
+},
+{
+"t0": 255.546,
+"t1": 259.396,
+"src": "b32",
+"ss": 0,
+"pip": 0.0
+},
+{
+"t0": 259.396,
+"t1": 263.919,
+"src": "b31",
+"ss": 0,
+"pip": 3.85
+},
+{
+"t0": 263.919,
+"t1": 277.645,
+"src": "q6x",
+"ss": 5.2,
+"pp": 1
+},
+{
+"t0": 277.645,
+"t1": 280.195,
+"src": "b32",
+"ss": 3.4,
+"pip": 0.0
+},
+{
+"t0": 280.195,
+"t1": 283.515,
+"src": "b06",
+"ss": 1.6,
+"pip": 2.55
+},
+{
+"t0": 283.515,
+"t1": 289.545,
+"src": "s5",
+"ss": 0
+},
+{
+"t0": 289.545,
+"t1": 292.332,
+"src": "s3",
+"ss": 0
+},
+{
+"t0": 292.332,
+"t1": 300.372,
+"src": "s2",
+"ss": 0
+},
+{
+"t0": 300.372,
+"t1": 316.313,
+"src": "s3",
+"ss": 2.4,
+"pp": 1
+},
+{
+"t0": 316.313,
+"t1": 327.463,
+"src": "s4",
+"ss": 0,
+"slow": 1.12
+},
+{
+"t0": 327.463,
+"t1": 330.913,
+"src": "b42",
+"ss": 0,
+"pip": 0.0
+},
+{
+"t0": 330.913,
+"t1": 336.719,
+"src": "s4",
+"ss": 4.4,
+"pp": 1
+},
+{
+"t0": 336.719,
+"t1": 346.819,
+"src": "s6",
+"ss": 0
+},
+{
+"t0": 346.819,
+"t1": 349.319,
+"src": "s3",
+"ss": 3.4
+},
+{
+"t0": 349.319,
+"t1": 351.319,
+"src": "b15",
+"ss": 0.7,
+"flip": 1,
+"pip": 0.0
+},
+{
+"t0": 351.319,
+"t1": 352.969,
+"src": "b18",
+"ss": 1.0,
+"pip": 2.0
+},
+{
+"t0": 352.969,
+"t1": 354.419,
+"src": "b42",
+"ss": 1.6,
+"pip": 3.65
+},
+{
+"t0": 354.419,
+"t1": 356.519,
+"src": "b26",
+"ss": 3.4,
+"pip": 5.1
+},
+{
+"t0": 356.519,
+"t1": 365.857,
+"src": "s6",
+"ss": 6.4,
+"pp": 1
+},
+{
+"t0": 365.857,
+"t1": 370.557,
+"src": "s6",
+"ss": 1.0
+},
+{
+"t0": 370.557,
+"t1": 375.626,
+"src": "s7",
+"ss": 0
+},
+{
+"t0": 375.626,
+"t1": 378.096,
+"src": "b33",
+"ss": 0,
+"pip": 0.0
+},
+{
+"t0": 378.096,
+"t1": 379.246,
+"src": "b43",
+"ss": 2.2,
+"pip": 2.47
+},
+{
+"t0": 379.246,
+"t1": 382.146,
+"src": "b29",
+"ss": 0,
+"pip": 3.62
+},
+{
+"t0": 382.146,
+"t1": 385.446,
+"src": "b45",
+"ss": 1.2,
+"pip": 6.52
+},
+{
+"t0": 385.446,
+"t1": 388.606,
+"src": "s1",
+"ss": 0
+},
+{
+"t0": 388.606,
+"t1": 392.656,
+"src": "s8",
+"ss": 0
+},
+{
+"t0": 392.656,
+"t1": 397.25,
+"src": "s1",
+"ss": 0.05,
+"loop": 1.1,
+"slow": 1.5
+}
+],
+"caps": [
+{
+"t0": 0.6,
+"t1": 3.9,
+"en": "You run a chemical risk assessment every year.",
+"ko": "화학물질 위험성평가, 매년 하고 계시죠?"
+},
+{
+"t0": 4.05,
+"t1": 8.55,
+"en": "But does that score really reflect the risk on the shop floor?",
+"ko": "그런데 그 점수, 정말 현장의 위험을 말해주고 있을까요?"
+},
+{
+"t0": 8.9,
+"t1": 11.9,
+"en": "I'm SARA, your AI safety coordinator.",
+"ko": "저는 AI 안전 코디네이터 사라예요."
+},
+{
+"t0": 12.05,
+"t1": 15.67,
+"en": "Let's look at six blind spots in today's assessment.",
+"ko": "현행 평가의 여섯 가지 사각지대를 짚어보고,"
+},
+{
+"t0": 15.916,
+"t1": 21.716,
+"en": "Then I'll show you live how SARA AI changes the shop floor.",
+"ko": "마지막에는 SARA AI로 현장을 바꾸는 과정을 직접 시연해 드릴게요."
+},
+{
+"t0": 23.087,
+"t1": 27.787,
+"en": "One: pouring vs. spraying. Is the exposure really the same?",
+"ko": "첫 번째. 붓는 것과 뿌리는 것, 노출이 같을까요?"
+},
+{
+"t0": 28.341,
+"t1": 34.891,
+"en": "Without measurement data, exposure is set by daily quantity and volatility.",
+"ko": "측정 결과가 없으면, 현행 평가는 하루 취급량과 휘발성으로 노출수준을 정합니다."
+},
+{
+"t0": 35.091,
+"t1": 39.641,
+"en": "One liter gets the same grade, poured or sprayed.",
+"ko": "같은 물질 1리터면, 붓든 뿌리든 같은 등급이죠."
+},
+{
+"t0": 40.18,
+"t1": 45.13,
+"en": "But spraying spreads mist, and stirring releases vapor.",
+"ko": "하지만 분무는 미스트를 흩뿌리고, 교반은 증기를 끌어올립니다."
+},
+{
+"t0": 45.28,
+"t1": 49.08,
+"en": "Time, distance and enclosure change exposure too,",
+"ko": "작업시간과 거리, 밀폐 정도도 노출을 바꾸는데,"
+},
+{
+"t0": 49.13,
+"t1": 52.28,
+"en": "but none of that is in the calculation.",
+"ko": "이런 정보는 계산에 들어가지 않습니다."
+},
+{
+"t0": 52.879,
+"t1": 58.829,
+"en": "Europe's ECETOC TRA sorts tasks by process category, or PROC.",
+"ko": "유럽의 ECETOC TRA는 작업을 PROC, 즉 공정 범주로 나눠 보고,"
+},
+{
+"t0": 58.929,
+"t1": 63.879,
+"en": "ART adds activity type, energy and distance.",
+"ko": "ART는 활동 유형과 에너지, 거리까지 반영합니다."
+},
+{
+"t0": 65.255,
+"t1": 69.755,
+"en": "Two: is every carcinogen automatically top risk?",
+"ko": "두 번째. 발암물질이면 무조건 최고 위험일까요?"
+},
+{
+"t0": 70.353,
+"t1": 73.953,
+"en": "CMR substances automatically get hazard grade 4.",
+"ko": "CMR 물질은 유해성이 자동으로 4등급입니다."
+},
+{
+"t0": 74.153,
+"t1": 76.803,
+"en": "With exposure grade 3, that's 12 points.",
+"ko": "노출수준 3이면 12점."
+},
+{
+"t0": 77.003,
+"t1": 80.603,
+"en": "Add local exhaust: 8. Add enclosure: 4.",
+"ko": "국소배기를 달면 8점, 밀폐하면 4점."
+},
+{
+"t0": 80.753,
+"t1": 87.203,
+"en": "But in the KOSHA guide's example criteria, a CMR scoring 4 is still “not acceptable.”",
+"ko": "그런데 공단 해설서의 예시 기준에서는, CMR이면 4점도 '허용 불가'입니다."
+},
+{
+"t0": 87.403,
+"t1": 91.153,
+"en": "PPE and shorter task time aren't even counted.",
+"ko": "보호구나 작업시간 단축은 점수에 들어가지도 않죠."
+},
+{
+"t0": 91.403,
+"t1": 94.553,
+"en": "The verdict never changes, so the spending repeats.",
+"ko": "판정이 그대로이니, 투자가 반복됩니다."
+},
+{
+"t0": 95.171,
+"t1": 98.721,
+"en": "Tens of millions of won on exhaust for a product with 1% carcinogen?",
+"ko": "발암물질 1% 제품에 수천만 원 배기장치?"
+},
+{
+"t0": 98.821,
+"t1": 101.871,
+"en": "Measure first, then invest.",
+"ko": "먼저 재고, 그다음 투자하세요."
+},
+{
+"t0": 102.436,
+"t1": 103.936,
+"en": "Check substitution first.",
+"ko": "대체를 먼저 검토하고,"
+},
+{
+"t0": 103.986,
+"t1": 110.336,
+"en": "Apply low-cost fixes now: PPE, closed containers, shorter task time.",
+"ko": "보호구와 용기 밀폐, 작업시간 단축 같은 저비용 대책은 바로 적용합니다."
+},
+{
+"t0": 110.536,
+"t1": 116.536,
+"en": "Then measure task by task, and size further controls to the results.",
+"ko": "그다음 작업 단위로 측정하고, 결과에 맞는 수준으로 추가 대책을 정합니다."
+},
+{
+"t0": 117.097,
+"t1": 121.547,
+"en": "Legal duties for enclosure and local exhaust still apply.",
+"ko": "법이 정한 밀폐설비와 국소배기 의무는 그와 별개로 지키고,"
+},
+{
+"t0": 121.597,
+"t1": 127.797,
+"en": "For non-threshold carcinogens, keep to ALARA even below the exposure limit.",
+"ko": "역치가 없는 발암물질은 노출기준 미만이라도 ALARA 원칙을 유지합니다."
+},
+{
+"t0": 129.159,
+"t1": 133.309,
+"en": "Three: you use products, so why assess ingredients?",
+"ko": "세 번째. 제품을 쓰는데, 평가는 성분으로?"
+},
+{
+"t0": 133.865,
+"t1": 136.415,
+"en": "Sites work with a can of thinner,",
+"ko": "현장은 시너 한 통 단위로 쓰는데,"
+},
+{
+"t0": 136.515,
+"t1": 140.915,
+"en": "but the assessment takes the MSDS apart, ingredient by ingredient.",
+"ko": "평가는 MSDS 속 성분을 하나씩 꺼내서 따로 합니다."
+},
+{
+"t0": 141.065,
+"t1": 146.065,
+"en": "Trade secrets get substitute data, and contents are only given as ranges.",
+"ko": "영업비밀 성분은 대체자료로, 함유량은 범위로만 적혀 있고,"
+},
+{
+"t0": 146.365,
+"t1": 149.815,
+"en": "Any MSDS error becomes an assessment error.",
+"ko": "MSDS의 오류는 그대로 평가 오류가 됩니다."
+},
+{
+"t0": 150.404,
+"t1": 154.504,
+"en": "Germany's EMKG sets the control level per product.",
+"ko": "독일의 EMKG는 제품 단위로 관리 수준을 정합니다."
+},
+{
+"t0": 154.604,
+"t1": 157.504,
+"en": "But it still starts from the MSDS.",
+"ko": "그래도 출발점은 MSDS."
+},
+{
+"t0": 157.754,
+"t1": 161.554,
+"en": "If the MSDS is wrong, the risk assessment is wrong.",
+"ko": "MSDS가 틀리면, 위험성평가도 틀립니다."
+},
+{
+"t0": 162.937,
+"t1": 166.437,
+"en": "Four: safe as long as you don't breathe it in?",
+"ko": "네 번째. 숨만 쉬면 안전할까요?"
+},
+{
+"t0": 166.989,
+"t1": 172.839,
+"en": "Assessment centers on inhalation, so skin-absorbed substances are underestimated.",
+"ko": "현행 평가는 흡입 경로가 중심이라, 피부로 흡수되는 물질은 과소평가됩니다."
+},
+{
+"t0": 173.339,
+"t1": 181.289,
+"en": "With solvents like DMF, urinary metabolites can run high even when air levels are low.",
+"ko": "DMF처럼 피부로 잘 흡수되는 용제는, 공기 중 농도가 낮아도 소변 속 대사물질이 높게 나올 수 있습니다."
+},
+{
+"t0": 181.935,
+"t1": 184.535,
+"en": "Estimate dermal exposure with TRA,",
+"ko": "TRA로 피부 노출을 따로 산출하고,"
+},
+{
+"t0": 184.585,
+"t1": 190.085,
+"en": "confirm it with biomonitoring, and match the glove material to the substance.",
+"ko": "생물학적 모니터링으로 확인하고, 물질에 맞는 장갑 재질을 고르세요."
+},
+{
+"t0": 190.335,
+"t1": 193.935,
+"en": "Pick the wrong glove, and the assessment means nothing.",
+"ko": "장갑 하나 잘못 고르면, 평가는 무의미합니다."
+},
+{
+"t0": 195.356,
+"t1": 199.756,
+"en": "Five: you measured it, so why turn it back into a score?",
+"ko": "다섯 번째. 측정해놓고 왜 다시 점수를 매길까요?"
+},
+{
+"t0": 200.056,
+"t1": 204.956,
+"en": "Measurement labs will tell you: that's not how to use the number.",
+"ko": "측정기관이 말합니다. 그 숫자, 그렇게 쓰면 안 됩니다."
+},
+{
+"t0": 205.652,
+"t1": 211.052,
+"en": "Whether it's 11% or 49% of the exposure limit, it's the same grade 2.",
+"ko": "노출기준의 11%든 49%든, 똑같이 2등급."
+},
+{
+"t0": 211.152,
+"t1": 215.052,
+"en": "Hard-won numbers get flattened into four grades,",
+"ko": "힘들게 얻은 정량값이 네 칸짜리 등급으로 뭉개지고,"
+},
+{
+"t0": 215.102,
+"t1": 218.852,
+"en": "and a single day's sample isn't representative.",
+"ko": "하루 측정값 하나로는 대표성도 부족합니다."
+},
+{
+"t0": 219.474,
+"t1": 225.374,
+"en": "Sample repeatedly, estimate the 95th percentile, and compare it with the limit.",
+"ko": "여러 번 측정해 95퍼센타일 노출 추정치를 구하고, 노출기준과 비교하세요."
+},
+{
+"t0": 225.474,
+"t1": 227.974,
+"en": "Under 10%: keep current controls.",
+"ko": "10% 미만은 현행 유지,"
+},
+{
+"t0": 228.074,
+"t1": 231.824,
+"en": "Up to 50%: better work methods and PPE.",
+"ko": "50%까지는 작업방법 개선과 보호구,"
+},
+{
+"t0": 231.974,
+"t1": 234.424,
+"en": "Up to 100%: engineering controls.",
+"ko": "100%까지는 공학적 대책,"
+},
+{
+"t0": 234.474,
+"t1": 237.274,
+"en": "Over 100%: substitute or enclose immediately.",
+"ko": "넘으면 대체나 밀폐를 즉시."
+},
+{
+"t0": 237.424,
+"t1": 241.474,
+"en": "CMR substances follow the same criteria, plus ALARA.",
+"ko": "CMR 물질도 이 기준에, ALARA를 더하면 됩니다."
+},
+{
+"t0": 242.9,
+"t1": 247.95,
+"en": "Six: if everything comes out “medium,” where do you start?",
+"ko": "여섯 번째. 결과가 전부 '중간'이면, 무엇부터 할까요?"
+},
+{
+"t0": 248.546,
+"t1": 255.496,
+"en": "In a 4×4 grid, 10 of the 16 cells land in “medium” or “high.”",
+"ko": "4단계 곱하기 4단계, 열여섯 칸 중 열 칸이 '보통'과 '높음'에 몰립니다."
+},
+{
+"t0": 255.646,
+"t1": 259.296,
+"en": "Nothing stands out, so it ends as paperwork.",
+"ko": "우선순위를 못 가리니, 평가는 서류로 끝납니다."
+},
+{
+"t0": 259.496,
+"t1": 263.446,
+"en": "Assessed, but nothing changed? Then it's just paperwork.",
+"ko": "평가는 했는데 바뀐 게 없다면, 그건 서류입니다."
+},
+{
+"t0": 264.169,
+"t1": 265.669,
+"en": "The fix has three steps.",
+"ko": "해법은 세 단계."
+},
+{
+"t0": 265.719,
+"t1": 267.569,
+"en": "Screen with the current method.",
+"ko": "현행 평가로 선별하고,"
+},
+{
+"t0": 267.619,
+"t1": 272.969,
+"en": "Model the top substances with Stoffenmanager, TRA or ART.",
+"ko": "상위 물질은 Stoffenmanager, TRA, ART로 정량 추정하고,"
+},
+{
+"t0": 273.019,
+"t1": 276.869,
+"en": "Confirm by measurement and statistics, then choose controls.",
+"ko": "측정과 통계로 확정한 뒤 대책을 정합니다."
+},
+{
+"t0": 278.195,
+"t1": 282.845,
+"en": "Even good controls are just paper if they never reach the shop floor.",
+"ko": "대책이 정해져도, 현장에서 실행되지 않으면 그것도 서류입니다."
+},
+{
+"t0": 283.295,
+"t1": 286.145,
+"en": "So now, let me show you myself.",
+"ko": "그럼 이제, 제가 직접 보여드릴게요."
+},
+{
+"t0": 286.345,
+"t1": 289.175,
+"en": "Let's follow the paint shop through its day.",
+"ko": "도장반의 하루를 같이 따라가 볼까요?"
+},
+{
+"t0": 292.472,
+"t1": 295.192,
+"en": "“Today we're spray painting with thinner in the booth.",
+"ko": "(반장) 오늘은 부스에서 시너로 분무 도장합니다."
+},
+{
+"t0": 295.222,
+"t1": 297.372,
+"en": "The hood suction is a bit weak,",
+"ko": "(반장) 후드 흡입이 좀 약하고,"
+},
+{
+"t0": 297.392,
+"t1": 300.572,
+"en": "and the gloves are thin, so it keeps getting on my hands.”",
+"ko": "(반장) 장갑이 얇아서 손에 자꾸 묻어요."
+},
+{
+"t0": 301.496,
+"t1": 304.216,
+"en": "The foreman taps the button and talks as usual.",
+"ko": "반장님이 버튼을 누르고 평소처럼 말하면,"
+},
+{
+"t0": 304.246,
+"t1": 305.996,
+"en": "Speech becomes text,",
+"ko": "말이 글이 되고,"
+},
+{
+"t0": 306.246,
+"t1": 310.296,
+"en": "and AI picks out the hazards and fills in the assessment table.",
+"ko": "AI가 위험요인을 골라 위험성평가표에 넣어줍니다."
+},
+{
+"t0": 310.446,
+"t1": 312.996,
+"en": "Check the PPE, sign with a fingertip,",
+"ko": "보호구 체크와 손가락 서명까지,"
+},
+{
+"t0": 313.096,
+"t1": 315.796,
+"en": "and the meeting record is done in five minutes.",
+"ko": "아침 5분이면 회의록 완성."
+},
+{
+"t0": 317.563,
+"t1": 323.563,
+"en": "With the site survey app, the safety manager gathers photos and voice notes as evidence.",
+"ko": "안전담당자는 현장조사 앱으로 부스를 돌며, 사진과 음성으로 증거를 모읍니다."
+},
+{
+"t0": 323.763,
+"t1": 327.763,
+"en": "Set the process to “Painting,” and records sort themselves.",
+"ko": "공정을 '도장'에 맞춰두면 기록이 알아서 분류되고,"
+},
+{
+"t0": 327.813,
+"t1": 330.863,
+"en": "Workers' comments stay anonymous.",
+"ko": "근로자의 한마디는 익명으로 남습니다."
+},
+{
+"t0": 331.013,
+"t1": 336.263,
+"en": "Work methods and glove condition, missing from the score sheet, are now on record.",
+"ko": "점수표에 없던 작업방식과 장갑 상태가, 이렇게 기록이 됩니다."
+},
+{
+"t0": 337.819,
+"t1": 341.769,
+"en": "AI reviews the photos again and finds hazards.",
+"ko": "모은 사진은 AI가 다시 분석해서 위험요인을 찾아주고,"
+},
+{
+"t0": 341.819,
+"t1": 346.619,
+"en": "Pick likelihood and severity, and the grade is calculated for you.",
+"ko": "가능성과 중대성만 고르면 등급은 자동으로 계산됩니다."
+},
+{
+"t0": 346.819,
+"t1": 349.319,
+"en": "Controls follow a set order.",
+"ko": "감소대책은 정해진 순서대로."
+},
+{
+"t0": 349.349,
+"t1": 351.319,
+"en": "Eliminate or substitute.",
+"ko": "없애거나 바꾸기,"
+},
+{
+"t0": 351.369,
+"t1": 352.969,
+"en": "Engineer it out.",
+"ko": "설비로 막기,"
+},
+{
+"t0": 353.019,
+"t1": 354.419,
+"en": "Set work rules.",
+"ko": "규칙으로 막기,"
+},
+{
+"t0": 354.469,
+"t1": 356.519,
+"en": "PPE is the last resort.",
+"ko": "보호구는 마지막 보루."
+},
+{
+"t0": 356.619,
+"t1": 359.799,
+"en": "Who does what by when goes into the action plan,",
+"ko": "누가 언제까지 할지 실행계획으로 남기고,"
+},
+{
+"t0": 359.839,
+"t1": 362.319,
+"en": "and on the risk map, red pins come first.",
+"ko": "위험지도에는 빨간 핀부터."
+},
+{
+"t0": 362.519,
+"t1": 365.419,
+"en": "You see at a glance what to fix first.",
+"ko": "무엇을 먼저 할지 한눈에 보입니다."
+},
+{
+"t0": 366.457,
+"t1": 370.057,
+"en": "For the regulation and annual plan, just fill in the blanks.",
+"ko": "실시규정과 계획서는 빈칸만 채우면 완성."
+},
+{
+"t0": 370.557,
+"t1": 372.557,
+"en": "Of course, I only make suggestions.",
+"ko": "물론 저는 제안만 해요."
+},
+{
+"t0": 372.657,
+"t1": 375.547,
+"en": "Always let a person make the final check!",
+"ko": "마지막 확인은 꼭 사람이 해주세요!"
+},
+{
+"t0": 376.746,
+"t1": 382.096,
+"en": "For measurement, MSDS and quantitative assessment: THE HEALSE experts.",
+"ko": "작업환경측정과 MSDS, 정량 노출평가는 힐스 전문가와."
+},
+{
+"t0": 382.146,
+"t1": 385.446,
+"en": "For every day on site: me, SARA AI.",
+"ko": "매일의 현장은 저, SARA AI와."
+},
+{
+"t0": 385.496,
+"t1": 388.046,
+"en": "Contact THE HEALSE.",
+"ko": "주식회사 힐스에 문의하세요."
+},
+{
+"t0": 388.736,
+"t1": 392.056,
+"en": "For a safe day today, SARA is with you!",
+"ko": "안전한 오늘을 위해, 사라가 함께할게요!"
+}
+],
+"chapters": [
+{
+"t": 0,
+"title": "오프닝: 그 점수, 현장의 위험을 말해주나요?"
+},
+{
+"t": 22.39,
+"title": "1. 같은 1L, 같은 위험?"
+},
+{
+"t": 64.56,
+"title": "2. 발암물질이면 무조건 최고 위험?"
+},
+{
+"t": 128.46,
+"title": "3. 제품을 쓰는데 평가는 성분으로?"
+},
+{
+"t": 162.24,
+"title": "4. 숨만 쉬면 안전?"
+},
+{
+"t": 194.66,
+"title": "5. 측정해놓고 왜 다시 점수를?"
+},
+{
+"t": 242.2,
+"title": "6. 전부 '중간'이면 무엇부터?"
+},
+{
+"t": 277.64,
+"title": "SARA AI 시연: 도장반의 하루"
+},
+{
+"t": 375.63,
+"title": "마무리: 힐스 전문가와 SARA AI"
+}
+]
+}
