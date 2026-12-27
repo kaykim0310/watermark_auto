@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>Long-form overlay</title>
 <style>
-@font-face{font-family:P;src:url(../ui/PretendardVariable.woff2);font-weight:100 900}
+@font-face{font-family:NanumSquareOTF;src:url(../ui/NanumSquareOTF-L.woff2);font-weight:300}
+@font-face{font-family:NanumSquareOTF;src:url(../ui/NanumSquareOTF-R.woff2);font-weight:400}
+@font-face{font-family:NanumSquareOTF;src:url(../ui/NanumSquareOTF-B.woff2);font-weight:700}
+@font-face{font-family:NanumSquareOTF;src:url(../ui/NanumSquareOTF-EB.woff2);font-weight:800}
 :root{--navy:#0b1f4b;--blue:#1d4ed8;--green:#16a34a;--ink:#16202e;--sub:#5b6776;--good:#0aac23;--warn:#fbb315;--ser:#f18a59;--crit:#dc3c3d;--line:#e6e9ee}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:transparent;width:1920px;height:1080px;overflow:hidden}
 /* the clip leaves one corner pixel transparent: a fully opaque frame would become an RGB png, and ffmpeg then restarts its filters and drops frames */
-#stage{clip-path:polygon(0 0,1920px 0,1920px 1079px,1919px 1079px,1919px 1080px,0 1080px);position:relative;width:1920px;height:1080px;overflow:hidden;font-family:P,'Noto Color Emoji',sans-serif;color:var(--ink);letter-spacing:-.02em}
+#stage{clip-path:polygon(0 0,1920px 0,1920px 1079px,1919px 1079px,1919px 1080px,0 1080px);position:relative;width:1920px;height:1080px;overflow:hidden;font-family:NanumSquareOTF,'Noto Color Emoji',sans-serif;color:var(--ink);letter-spacing:-.02em}
 .o{position:absolute;visibility:hidden;opacity:0}
 /* captions: as low as they go */
 .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;visibility:hidden}
-.cap span{display:inline-block;background:rgba(8,14,26,.76);color:#fff;font-size:39px;font-weight:650;line-height:1.2;padding:8px 26px 10px;border-radius:12px;letter-spacing:-.012em;white-space:nowrap}
+.cap span{display:inline-block;background:rgba(8,14,26,.76);color:#fff;font-size:39px;font-weight:800;line-height:1.2;padding:8px 26px 10px;border-radius:12px;letter-spacing:-.012em;white-space:nowrap}
 /* chapter wipe */
 .wipe{position:absolute;top:-100px;height:1280px;width:2700px;transform:skewX(-14deg);left:0;visibility:hidden}
 /* chapter title */
@@ -66,7 +69,7 @@ html,body{background:transparent;width:1920px;height:1080px;overflow:hidden}
 #mx .c i{position:absolute;inset:0;background:var(--warn);opacity:0}#mx .c b{position:relative;font-weight:850}
 #mx .ax{font-size:28px;font-weight:700;color:var(--sub);text-align:center;margin-top:12px}
 #mx .ay{position:absolute;left:-26px;top:300px;transform:rotate(-90deg);font-size:28px;font-weight:700;color:var(--sub);width:140px;text-align:center}
-#mxn{left:1150px;top:812px;width:620px;text-align:center}
+#mxn{left:1090px;top:812px;width:740px;text-align:center}
 /* steps */
 .st{left:1030px;width:830px;height:236px;display:flex;align-items:center;gap:34px;padding:0 42px}
 .st .n{width:124px;height:124px;border-radius:50%;background:var(--blue);color:#fff;font-size:72px;font-weight:900;display:grid;place-items:center;flex:none}
@@ -152,7 +155,7 @@ html,body{background:transparent;width:1920px;height:1080px;overflow:hidden}
 <div class="o card" id="cv"><h3><span>95th percentile vs. exposure limit</span><small>Illustration</small></h3><svg id="svg" width="782" height="400" viewBox="0 0 782 400"></svg><div id="bands"></div></div>
 <div class="o" id="alp" style="left:1240px;top:905px"><span class="pill" style="font-size:38px;padding:12px 30px">CMR: same criteria <b style="color:var(--blue)">+ ALARA</b></span></div>
 <!-- 6 -->
-<div class="o card" id="mx"><div class="ay">Exposure</div><div class="g" id="mxg"></div><div class="ax">Hazard</div></div><div class="o" id="mxn"><span class="pill" style="font-size:60px;padding:16px 46px"><b style="color:var(--blue)">10 / 16</b> medium or high</span></div>
+<div class="o card" id="mx"><div class="ay">Exposure</div><div class="g" id="mxg"></div><div class="ax">Hazard</div></div><div class="o" id="mxn"><span class="pill" style="font-size:54px;padding:16px 42px"><b style="color:var(--blue)">10 / 16</b> medium or high</span></div>
 <div class="o card st" id="s1" style="top:80px"><div class="n">1</div><div class="a">Screen<small>Current method</small></div></div><div class="o card st" id="s2" style="top:350px"><div class="n">2</div><div class="a">Model<small>Stoffenmanager · TRA · ART</small></div></div><div class="o card st" id="s3" style="top:620px"><div class="n">3</div><div class="a">Measure<small>Statistics, then controls</small></div></div>
 <!-- demo -->
 <div class="o" id="demo"><span class="pill"><b>DEMO</b><span id="dl"></span></span></div><div class="o" id="note">화면 속 내용은 시연용 예시</div>
