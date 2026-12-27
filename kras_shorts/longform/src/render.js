@@ -1,8 +1,8 @@
-// node render.js startFrame endFrame out.mp4 : draws the overlay frame by frame and lays it on the same frames of base.mp4
+// node render.js startFrame endFrame out.mp4 [base.mp4 timing] : draws the overlay frame by frame and lays it on the same frames of base.mp4
 const open = require('./page'), { spawn, execFileSync } = require('child_process'); const FPS = 30, W = process.env.LF_WORK;
 (async () => {
-  const [a, b, out] = process.argv.slice(2), s = +a, e = +b, { b: br, p, cdp } = await open();
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-ss', ((s - .4) / FPS > 0 ? (s - .4) / FPS : 0).toFixed(5), '-i', `${W}/base.mp4`, '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
+  const [a, b, out, base = `${W}/base.mp4`, tm] = process.argv.slice(2), s = +a, e = +b, { b: br, p, cdp } = await open(tm);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-ss', ((s - .4) / FPS > 0 ? (s - .4) / FPS : 0).toFixed(5), '-i', base, '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
     '-filter_complex', `[0:v]setpts=N/${FPS}/TB[v];[1:v]setpts=N/${FPS}/TB[o];[v][o]overlay=eof_action=endall:format=auto,format=yuv420p[x]`, '-map', '[x]', '-frames:v', String(e - s), '-r', String(FPS),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-g', '60', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '2', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now(); let buf = null, shots = 0; await p.evaluate(t => window.seek(t), s / FPS);

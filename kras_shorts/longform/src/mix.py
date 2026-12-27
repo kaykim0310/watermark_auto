@@ -1,12 +1,13 @@
-"""Long-form soundtrack: SARA + foreman voices, ducked music, synthesized SFX -> mix.wav (48k stereo, -14 LUFS).
-Usage: mix.py out.wav   (reads timing.json and sfx.json next to this file, voices and bgm.mp3 from ../audio)"""
+"""Soundtrack: SARA + foreman voices, ducked music, synthesized SFX -> mix.wav (48k stereo, -14 LUFS).
+Usage: mix.py out.wav [timing.json sfx.json]   (default: the ones next to this file; voices and bgm.mp3 from ../audio)"""
 import json, os, subprocess, sys
 import numpy as np
 import pyloudnorm as pyln
 
 SR = 48000
 P = os.path.dirname(os.path.abspath(__file__)); A = f'{P}/../audio'
-OUT = sys.argv[1]; MUSIC_OFFSET = 0
+OUT = sys.argv[1]; MUSIC_OFFSET = 0; SHORT = len(sys.argv) > 3
+TIMING, SFXF = sys.argv[2:4] if SHORT else (f'{P}/timing.json', f'{P}/sfx.json')
 rng = np.random.default_rng(7)
 
 
@@ -16,7 +17,7 @@ def load(path, ch):
     return x.reshape(-1, ch) if ch > 1 else x
 
 
-T = json.load(open(f'{P}/timing.json'))
+T = json.load(open(TIMING))
 N = int(round(T['total'] * SR)) + SR // 2
 meter = pyln.Meter(SR)
 
@@ -34,7 +35,7 @@ m = load(f'{A}/bgm.mp3', 2)
 off = int(MUSIC_OFFSET * SR)
 m = m[off:off + N]
 if len(m) < N: m = np.vstack([m, np.zeros((N - len(m), 2))])
-FADE_IN = .6
+FADE_IN = .15 if SHORT else .6
 fi = max(1, int(FADE_IN * SR)); m[:fi] *= np.linspace(0, 1, fi)[:, None] ** 2
 m *= 10 ** ((-23.5 - meter.integrated_loudness(m[: int(T['total'] * SR)])) / 20)
 # voice activity (20 ms RMS), held 0.45 s, smoothed attack/release
@@ -137,7 +138,7 @@ SYN = {
     'ding': (ding, -22), 'chime': (chime, -21), 'rise': (rise, -24), 'impact': (impact, -14), 'buzz': (buzz, -27),
     'dissolve': (dissolve, -19), 'sprout': (sprout, -21), 'hiss': (hiss, -26), 'stamp': (stamp, -17)}
 sfx = np.zeros(N)
-for ev in json.load(open(f'{P}/sfx.json')):
+for ev in json.load(open(SFXF)):
     fn, db = SYN[ev['type']]; s = fn(); s = s / (np.abs(s).max() + 1e-9) * 10 ** (db / 20) * ev['vol']
     st = int(round(ev['t'] * SR))
     if st < 0: s = s[-st:]; st = 0

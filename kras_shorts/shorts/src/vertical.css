@@ -1,0 +1,24 @@
+/* 1080x1920 layout of the long-form screens (loaded by overlay.js when the timing file has a "v" block) */
+html,body{width:1080px;height:1920px}
+#stage{width:1080px;height:1920px;clip-path:polygon(0 0,1080px 0,1080px 1919px,1079px 1919px,1079px 1920px,0 1920px)}
+#demo,#note{display:none}
+/* English captions: low, above the title line of the Shorts player */
+.cap{bottom:150px;left:20px;right:20px}
+.cap span{font-size:46px;line-height:1.24;padding:12px 28px 14px;border-radius:18px;white-space:normal;text-wrap:balance;max-width:1000px;background:rgba(8,14,26,.8)}
+/* phone apps: right half, SARA stands on the left */
+.phone{left:406px;top:576px;zoom:1.06}
+/* PC screens: under SARA's face, clear of the button column of the Shorts player */
+.pc,#plan{zoom:1.14;left:40px!important;top:526px!important}
+#ladder{left:-915px!important;top:740px!important}
+#docs{zoom:1.15;left:10px!important;top:480px!important}
+.dm{left:0;right:0;top:96px;text-align:center}
+.dm .pill{font-size:38px;padding:12px 30px 12px 14px}
+.dm b{background:var(--crit);color:#fff;border-radius:99px;padding:5px 18px;font-size:28px;font-weight:800}
+.nt{left:0;right:0;top:176px;margin:0 auto;width:max-content;font-size:24px;color:#fff;font-weight:700;background:rgba(8,14,26,.55);border-radius:9px;padding:3px 12px}
+/* hook title and closing card */
+.hk{left:0;right:0;top:104px;text-align:center;font-size:112px;font-weight:800;line-height:1.1;letter-spacing:-.04em;color:#fff;text-shadow:0 4px 0 rgba(9,18,40,.55),0 10px 40px rgba(9,18,40,.75)}
+.hk b{color:#ffd21f;font-weight:800}
+.by{left:90px;right:90px;top:1270px}
+.by .card{padding:30px 30px 26px;text-align:center}
+.by .lo{display:flex;align-items:center;justify-content:center;gap:44px}
+.by .u{font-size:42px;font-weight:800;color:var(--blue);margin-top:14px}

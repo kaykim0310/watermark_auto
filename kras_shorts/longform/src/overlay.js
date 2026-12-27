@@ -3,7 +3,8 @@ const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAl
 const el = (h, p) => { const d = document.createElement('div'); d.innerHTML = h.trim(); const n = d.firstChild; p.appendChild(n); return n };
 const SFX = [];
 window.READY = (async () => {
-  const T = await (await fetch('timing.json')).json(), S = T.S, L = T.lead;
+  const T = await (await fetch(new URLSearchParams(location.search).get('t') || 'timing.json')).json(), S = T.S, L = T.lead;   // ?t=...: another edit of the same screens (../../shorts)
+  if (T.v) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../../shorts/src/vertical.css'; await new Promise((a, b) => { l.onload = a; l.onerror = b; document.head.appendChild(l) }) }
   const tl = gsap.timeline({ paused: true }), A = (id, x = 0) => S[id] + x, sfx = (t, type, vol = 1) => SFX.push({ t: +t.toFixed(3), type, vol });
   // enter / leave helpers
   const IN = { up: { y: 40 }, pop: { scale: .6 }, right: { x: 160 }, left: { x: -160 }, fade: {}, stamp: { scale: 2.1 } };
@@ -223,6 +224,7 @@ window.READY = (async () => {
   tl.fromTo('#end', { autoAlpha: 0, x: 160 }, { autoAlpha: 1, x: 0, duration: .6, ease: 'power3.out', immediateRender: false }, A('n30', 4.1)); sfx(A('n30', 4.0), 'chime');
   // things that enter later than the card they sit on start hidden
   gsap.set(['.hz', '.rk', '.ar', '#m1', '#m2', '#m3', '.pa', '.pb'], { autoAlpha: 0 }); gsap.set('#mxg .c', { scale: 0 }); gsap.set('#cf', { opacity: 0 }); gsap.set('.docp', { y: 760 });
+  if (T.v) await (await import('../../shorts/src/vertical.js')).default({ T, S, A, tl, el, $, $$, show, sfx, type, tap });
   tl.set({}, {}, T.total);
 
   window.seek = t => { tl.time(t, false) };
@@ -231,7 +233,7 @@ window.READY = (async () => {
   { const w = document.createTreeWalker($('#stage'), NodeFilter.SHOW_TEXT), N = []; while (w.nextNode()) if (w.currentNode.data.includes('✓')) N.push(w.currentNode);
     for (const n of N) { const h = document.createElement('i'); h.style.cssText = 'font-style:normal'; h.innerHTML = n.data.replace(/✓/g, '<svg viewBox="0 0 24 24" width=".8em" height=".8em" style="vertical-align:-.06em"><path d="M3.5 12.8L9.5 19L20.5 5.5" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'); n.replaceWith(h) } }
   for (const w of [300, 400, 700, 800]) if (!(await document.fonts.load(w + ' 30px NanumSquareOTF', '가A')).length) throw new Error('font ' + w); await document.fonts.ready; await Promise.all($$('img').map(i => i.decode().catch(() => { throw new Error('image ' + i.src) })));
-  // captions must fit on one line
-  $$('.cap').forEach(c => { c.style.visibility = 'visible'; if (c.firstChild.offsetWidth > 1890) console.log('WIDE CAPTION', c.firstChild.offsetWidth, c.textContent); c.style.visibility = 'hidden' });
+  // captions must fit on one line (two in a vertical edit)
+  $$('.cap').forEach(c => { c.style.visibility = 'visible'; if (T.v ? c.firstChild.offsetHeight > 150 : c.firstChild.offsetWidth > 1890) console.log('WIDE CAPTION', c.firstChild.offsetWidth, c.textContent); c.style.visibility = 'hidden' });
   tl.time(.001); tl.time(0);
 })();
