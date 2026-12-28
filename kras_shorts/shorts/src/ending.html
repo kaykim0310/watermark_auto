@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><!-- closing scenes of ending.py: captions, stamp, labels. ending.html?e=ending1.json -->
+<style>
+@font-face{font-family:NS;src:url(../../longform/ui/NanumSquareOTF-R.woff2);font-weight:400}@font-face{font-family:NS;src:url(../../longform/ui/NanumSquareOTF-B.woff2);font-weight:700}@font-face{font-family:NS;src:url(../../longform/ui/NanumSquareOTF-EB.woff2);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent;width:1080px;height:1920px;overflow:hidden;font-family:NS}
+#card{position:absolute;left:20px;top:604px;width:1040px;height:534px;overflow:hidden;border-radius:28px}#in{position:absolute;left:0;top:0;width:1920px;height:986px;transform:scale(.541667);transform-origin:0 0}
+.o{position:absolute;visibility:hidden}.pill{background:#fff;border-radius:99px;padding:16px 34px;font-size:44px;font-weight:700;line-height:1.15;color:#16202e;box-shadow:0 14px 40px rgba(10,25,50,.28);white-space:nowrap}
+.stamp{border:9px solid;background:rgba(255,255,255,.92);font-weight:800;border-radius:18px;white-space:nowrap;line-height:1.15}
+#cap{position:absolute;left:0;width:1080px;top:1212px;height:225px;display:flex;align-items:center;justify-content:center}#cap div{background:rgba(1,10,26,.9);border:2px solid #2b5079;border-radius:22px;padding:13px 31px 15px;font-size:51px;line-height:64px;font-weight:800;color:#fff;text-align:center;white-space:nowrap}
+.n{font-size:220px;font-weight:800;line-height:.95;color:#1d4ed8;letter-spacing:-.05em}.t{font-size:96px;font-weight:800;line-height:1.12;color:#0b1f4b;margin-top:14px;letter-spacing:-.03em}.u{height:14px;width:220px;border-radius:9px;background:#22c55e;margin-top:26px;transform-origin:0 50%}
+.glow{position:absolute;border-radius:40px;opacity:0}#dark{position:absolute;inset:0;background:#02060f;opacity:0}
+</style>
+<div id="card"><div id="in">
+<div class="o pill" id="pour" style="top:42px">Pour 1L</div><div class="o pill" id="spray" style="top:42px">Spray 1L</div>
+<div class="o stamp" id="same" style="left:960px;top:400px;padding:8px 28px;font-size:130px;color:#dc3c3d">SAME GRADE</div>
+<div class="o stamp" id="diff" style="left:960px;top:360px;padding:26px 60px 22px;font-size:200px;border-width:13px;border-radius:26px;color:#0a9a3c">다릅니다!</div>
+<div class="o pill" id="much" style="font-size:92px;padding:24px 58px">얼마나</div>
+<div class="o pill" id="how" style="font-size:112px;padding:26px 60px;background:#0a9a3c;color:#fff;font-weight:800">+ 어떻게</div>
+<div class="o" id="next" style="left:1090px;top:210px;text-shadow:0 0 26px rgba(255,255,255,.95),0 0 60px rgba(255,255,255,.8)"><div class="n">02</div><div class="t">②편에서 계속</div><div class="u"></div></div>
+</div></div>
+<div id="cap"><div></div></div><div class="glow" id="g1" style="left:125px;top:1460px;width:547px;height:68px;box-shadow:0 0 0 3px #2dd4bf,0 0 34px 8px rgba(45,212,191,.75)"></div><div class="glow" id="g2" style="left:690px;top:1460px;width:265px;height:68px;box-shadow:0 0 0 3px #facc15,0 0 34px 8px rgba(250,204,21,.7)"></div><div id="dark"></div>
+<script>
+const $ = q => document.querySelector(q), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), out = u => 1 - (1 - cl(u)) ** 3, inn = u => cl(u) ** 3, sm = u => (u = cl(u), u * u * (3 - 2 * u)), back = u => (u = cl(u) - 1, 1 + 2.8 * u ** 3 + 1.8 * u ** 2);
+let E, state = '';
+const put = (q, o, tr) => { const s = $(q).style; s.visibility = o > .001 ? 'visible' : 'hidden'; s.opacity = o; if (tr) s.transform = tr };
+window.seek = tt => {   // tt counts from the first new frame
+  const t = tt + E.cut + .001, B = t >= E.B && t < E.C1, w = .5 - .2 * sm((t - E.move) / 1.1), out2 = a => 1 - cl((t - a) / .2);
+  const c = E.caps.find(c => t >= c[0] && t < c[1]), d = $('#cap div'); d.style.visibility = c ? 'visible' : 'hidden'; if (c && d.innerHTML !== c[2]) d.innerHTML = c[2];
+  for (const [q, x] of [['#pour', w / 2], ['#spray', (1 + w) / 2]]) { $(q).style.left = 1920 * x + 'px'; put(q, B ? 1 : 0, 'translateX(-50%)') }
+  const s = E.stamp, hit = t - s; put('#same', B ? 1 - cl((hit - .02) / .28) : 0, `translate(-50%,${hit > 0 ? 900 * hit * hit * 3 : 0}px) rotate(${-5 + (hit > 0 ? hit * 40 : 0)}deg)`);
+  put('#diff', B && hit > -.18 ? cl((hit + .18) / .08) * out2(E.move - .25) : 0, `translate(-50%,0) rotate(-5deg) scale(${hit < 0 ? 1 + 1.2 * (1 - inn((hit + .18) / .18)) : 1 + .05 * Math.exp(-hit * 9) * Math.cos(hit * 38)})`);
+  const C = t >= E.C1 && t < E.C2, H = t >= E.C2 && t < E.D, a = (t - E.much) / .35, h = (t - E.how) / .35; $('#much').style.cssText += C ? ';left:960px;top:70px' : ';left:1400px;top:52px;';
+  put('#much', C && a > 0 ? cl(a * 3) : H ? 1 : 0, C ? `translateX(-50%) scale(${.6 + .4 * back(a)})` : 'translateX(-50%) scale(.8)'); $('#how').style.left = '1400px'; $('#how').style.top = '232px'; put('#how', H && h > 0 ? cl(h * 3) : 0, `translateX(-50%) scale(${.6 + .4 * back(h)})`);
+  const n = t - E.D; put('#next', n >= 0 ? 1 : 0); ['.n', '.t'].forEach((q, i) => { const u = out((n - .22 - .12 * i) / .55), e = $('#next ' + q).style; e.opacity = u; e.transform = `translateX(${260 * (1 - u)}px)` }); $('#next .u').style.transform = `scaleX(${out((n - .7) / .5)})`;
+  const g = E.total - 1.75; [['#g1', 0], ['#g2', .18]].forEach(([q, x]) => { const u = (t - g - x) / .9; $(q).style.opacity = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0 }); $('#dark').style.opacity = sm((t - (E.total - .45)) / .42) * .96;
+  state = $('#cap').outerHTML + $('#card').outerHTML + $('#g1').style.opacity + $('#g2').style.opacity + $('#dark').style.opacity;
+};
+window.moved = (a, b) => { window.seek(a); const s = state; window.seek(b); return s !== state };
+window.READY = (async () => { E = await (await fetch(new URLSearchParams(location.search).get('e'))).json(); await Promise.all([400, 700, 800].map(w => document.fonts.load(w + ' 40px NS', '가A'))); window.seek(0) })();
+</script>
