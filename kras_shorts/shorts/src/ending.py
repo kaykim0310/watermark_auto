@@ -62,7 +62,7 @@ def sound():
 def join(out):
     n = round(CUT * FPS); c = 'scale=in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p,setsar=1'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-i', f'{O}/new.mp4', '-i', f'{O}/mix.wav', '-filter_complex', f'[0:v]trim=end_frame={n},setpts=N/{FPS}/TB,{c}[a];[1:v]setpts=N/{FPS}/TB,{c}[b];[a][b]concat=n=2:v=1[v]', '-map', '[v]', '-map', '2:a', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-g', str(FPS * 2),
-        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-aspect', '9:16', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
+        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-aspect', '9:16', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], check=True)
     print(subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=codec_type,width,height,sample_aspect_ratio,pix_fmt,nb_read_packets,duration:format=size', '-of', 'csv=p=0', out], text=True))
 
 
